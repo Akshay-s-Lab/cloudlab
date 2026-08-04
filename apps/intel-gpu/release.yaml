@@ -7,6 +7,8 @@ spec:
   interval: 30m
   releaseName: intel-gpu-device-plugin
   targetNamespace: kube-system
+  dependsOn:
+    - name: intel-device-plugins-operator
   chart:
     spec:
       chart: intel-device-plugins-gpu
