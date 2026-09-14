@@ -21,7 +21,7 @@ spec:
     image:
       registry: ghcr.io
       repository: soju06/codex-lb
-      tag: 1.25.0-beta.8@sha256:42b7a64ac9d7320488dc468270d0a0f8b5bac8796ba2d6b9699999cdbad042d6
+      tag: 1.25.0-beta.9@sha256:093344377e618acab906a36a4ed23d23e4b2f0fd2882e38df545b170d4278832
     serviceAccount:
       create: false
       name: codex-lb
