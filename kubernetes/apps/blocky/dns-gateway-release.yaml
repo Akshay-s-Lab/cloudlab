@@ -7,6 +7,12 @@ spec:
   interval: 30m
   releaseName: dns-credential-portal
   targetNamespace: blocky
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
   chart:
     spec:
       chart: application
@@ -20,7 +26,6 @@ spec:
       image:
         repository: ghcr.io/kakatkarakshay/dns-credential-gateway
         tag: 1.2.0@sha256:7360b4d547aec0260888e4c952507612d216a96e9d04a2d53fb4dd2079f41e9a
-        digest: sha256:7360b4d547aec0260888e4c952507612d216a96e9d04a2d53fb4dd2079f41e9a
       args:
         - portal
       env:
@@ -128,6 +133,12 @@ spec:
   interval: 30m
   releaseName: dns-credential-proxy
   targetNamespace: blocky
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
   chart:
     spec:
       chart: application
@@ -142,7 +153,6 @@ spec:
       image:
         repository: ghcr.io/kakatkarakshay/dns-credential-gateway
         tag: 1.2.0@sha256:7360b4d547aec0260888e4c952507612d216a96e9d04a2d53fb4dd2079f41e9a
-        digest: sha256:7360b4d547aec0260888e4c952507612d216a96e9d04a2d53fb4dd2079f41e9a
       args:
         - proxy
       env:
