@@ -79,6 +79,27 @@ data:
           meta_launch_url: https://headlamp.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/headlamp.svg
 
+      - model: authentik_providers_proxy.proxyprovider
+        id: termix
+        identifiers:
+          name: termix
+        attrs:
+          mode: forward_single
+          external_host: https://termix.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        identifiers:
+          slug: termix
+        attrs:
+          name: Termix
+          provider: !KeyOf termix
+          meta_description: Browser-based SSH and server management
+          meta_launch_url: https://termix.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/termix.svg
+
       - model: authentik_providers_oauth2.oauth2provider
         id: kubernetes
         identifiers:
@@ -460,6 +481,7 @@ data:
         attrs:
           providers:
             - !KeyOf headlamp
+            - !KeyOf termix
             - !KeyOf longhorn
             - !KeyOf codex
             - !KeyOf blocky
