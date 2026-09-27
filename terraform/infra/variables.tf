@@ -169,16 +169,6 @@ variable "volsync_restic_password" {
   sensitive   = true
 }
 
-variable "github_owner" {
-  description = "GitHub account that owns the CloudLab repository."
-  type        = string
-}
-
-variable "github_repository" {
-  description = "Name of the CloudLab GitHub repository."
-  type        = string
-}
-
 variable "cluster_name" {
   description = "Talos and Kubernetes cluster name."
   type        = string
