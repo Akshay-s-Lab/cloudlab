@@ -15,7 +15,7 @@ terraform {
     }
     talos = {
       source  = "siderolabs/talos"
-      version = "0.12.0-rc.0"
+      version = "0.12.0"
     }
     local = {
       source  = "hashicorp/local"
