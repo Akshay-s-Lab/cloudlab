@@ -96,13 +96,13 @@ variable "oauth2_authorized_emails" {
   sensitive   = true
 }
 
-variable "cloudflare_zone" {
-  description = "Cloudflare DNS zone served by the cluster."
+variable "cloudflare_account_id" {
+  description = "Cloudflare account that owns the cluster DNS zone."
   type        = string
 }
 
-variable "cloudflare_account_id" {
-  description = "Cloudflare account that owns the cluster DNS zone."
+variable "cloudflare_zone_id" {
+  description = "Cloudflare zone served by the cluster."
   type        = string
 }
 
