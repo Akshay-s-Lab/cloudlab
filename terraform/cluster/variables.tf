@@ -39,7 +39,7 @@ variable "tenancy_1_user_ocid" {
 variable "infisical_host" {
   description = "Base URL of the Infisical instance."
   type        = string
-  default     = "https://app.infisical.com"
+  default     = "https://eu.infisical.com"
 }
 
 variable "infisical_auth_method" {
