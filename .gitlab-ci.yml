@@ -73,7 +73,12 @@ infra:
   resource_group: infrastructure
   rules:
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes: &terraform_changes
+        - terraform/infra/**/*
+        - terraform/cluster/**/*
+        - cluster-versions.json
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes: *terraform_changes
     - if: '$CI_MIGRATION_READY == "true" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api") && $RUN_TERRAFORM == "true"'
   script:
     - terraform -chdir=terraform/infra fmt -check -recursive
@@ -89,7 +94,9 @@ cluster:
   needs: [infra]
   rules:
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes: *terraform_changes
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes: *terraform_changes
     - if: '$CI_MIGRATION_READY == "true" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api") && $RUN_TERRAFORM == "true"'
   script:
     - terraform -chdir=terraform/cluster fmt -check -recursive
