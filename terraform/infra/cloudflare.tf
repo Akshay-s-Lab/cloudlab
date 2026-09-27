@@ -1,5 +1,8 @@
 data "cloudflare_zone" "cloudlab" {
   filter = {
+    account = {
+      id = var.cloudflare_account_id
+    }
     name = var.cloudflare_zone
   }
 }
