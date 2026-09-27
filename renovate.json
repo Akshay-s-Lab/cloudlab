@@ -29,9 +29,6 @@
       "pinDigests": true
     },
     {
-      "matchManagers": [
-        "kubernetes"
-      ],
       "matchFileNames": [
         "**/gotk-components.yaml"
       ],
