@@ -82,6 +82,17 @@ infra:
     - terraform -chdir=terraform/infra plan -input=false -no-color -out=tfplan
     - if [ "$CI_PIPELINE_SOURCE" = "push" ] && [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then terraform -chdir=terraform/infra apply -input=false -no-color tfplan; fi
 
+cloudflare-token-recovery:
+  extends: .terraform
+  stage: infrastructure
+  resource_group: infrastructure
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "api" && $RUN_CLOUDFLARE_TOKEN_RECOVERY == "true"'
+  script:
+    - terraform -chdir=terraform/infra init -input=false -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid" -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid" -backend-config="fingerprint=$TF_VAR_oci_fingerprint" -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
+    - terraform -chdir=terraform/infra plan -input=false -no-color -replace=cloudflare_account_token.external_dns -target=cloudflare_account_token.external_dns -target=infisical_secret.cloudflare_api_token -out=tfplan
+    - terraform -chdir=terraform/infra apply -input=false -no-color tfplan
+
 cluster:
   extends: .terraform
   stage: infrastructure
