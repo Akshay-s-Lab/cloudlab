@@ -1,5 +1,3 @@
-data "cloudflare_accounts" "current" {}
-
 data "cloudflare_zone" "cloudlab" {
   filter = {
     name = var.cloudflare_zone
@@ -7,7 +5,7 @@ data "cloudflare_zone" "cloudlab" {
 }
 
 locals {
-  cloudflare_account_id = data.cloudflare_accounts.current.result[0].id
+  cloudflare_account_id = "d78cbbb8fe6088741d7e81a3df977f80"
 }
 
 data "cloudflare_account_api_token_permission_groups_list" "zone_read" {
