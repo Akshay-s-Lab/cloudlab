@@ -5,7 +5,7 @@ data "cloudflare_zone" "cloudlab" {
 }
 
 locals {
-  cloudflare_account_id = "d78cbbb8fe6088741d7e81a3df977f80"
+  cloudflare_account_id = var.cloudflare_account_id
 }
 
 data "cloudflare_account_api_token_permission_groups_list" "zone_read" {

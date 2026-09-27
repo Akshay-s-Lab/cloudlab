@@ -101,6 +101,11 @@ variable "cloudflare_zone" {
   type        = string
 }
 
+variable "cloudflare_account_id" {
+  description = "Cloudflare account that owns the cluster DNS zone."
+  type        = string
+}
+
 variable "idrive_aws_region" {
   description = "AWS-compatible region used by the shared iDrive E2 credentials."
   type        = string
