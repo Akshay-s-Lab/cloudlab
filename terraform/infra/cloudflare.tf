@@ -1,12 +1,3 @@
-data "cloudflare_zone" "cloudlab" {
-  filter = {
-    account = {
-      id = var.cloudflare_account_id
-    }
-    name = var.cloudflare_zone
-  }
-}
-
 locals {
   cloudflare_account_id = var.cloudflare_account_id
 }
@@ -35,7 +26,7 @@ resource "cloudflare_account_token" "external_dns" {
         { id = data.cloudflare_account_api_token_permission_groups_list.dns_write.result[0].id },
       ]
       resources = jsonencode({
-        "com.cloudflare.api.account.zone.${data.cloudflare_zone.cloudlab.id}" = "*"
+        "com.cloudflare.api.account.zone.${var.cloudflare_zone_id}" = "*"
       })
     },
   ]
