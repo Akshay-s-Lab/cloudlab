@@ -73,7 +73,7 @@ infra:
   rules:
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "web" && $RUN_TERRAFORM == "true"'
+    - if: '$CI_MIGRATION_READY == "true" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api") && $RUN_TERRAFORM == "true"'
   script:
     - terraform -chdir=terraform/infra fmt -check -recursive
     - terraform -chdir=terraform/infra init -input=false -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid" -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid" -backend-config="fingerprint=$TF_VAR_oci_fingerprint" -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
@@ -89,7 +89,7 @@ cluster:
   rules:
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
-    - if: '$CI_MIGRATION_READY == "true" && $CI_PIPELINE_SOURCE == "web" && $RUN_TERRAFORM == "true"'
+    - if: '$CI_MIGRATION_READY == "true" && ($CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "api") && $RUN_TERRAFORM == "true"'
   script:
     - terraform -chdir=terraform/cluster fmt -check -recursive
     - terraform -chdir=terraform/cluster init -input=false -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid" -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid" -backend-config="fingerprint=$TF_VAR_oci_fingerprint" -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
