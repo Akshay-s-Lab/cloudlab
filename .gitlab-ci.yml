@@ -21,6 +21,7 @@ variables:
   TF_VAR_tenancy_2_compartment_ocid: "$TF_VAR_TENANCY_2_COMPARTMENT_OCID"
   TF_VAR_requestor_group_name: "$TF_VAR_REQUESTOR_GROUP_NAME"
   TF_VAR_infisical_auth_method: oidc
+  TF_VAR_infisical_machine_identity_id: "$INFISICAL_MACHINE_IDENTITY_ID"
   TF_VAR_infisical_org_id: "$TF_VAR_INFISICAL_ORG_ID"
   TF_VAR_infisical_host: "$TF_VAR_INFISICAL_HOST"
   TF_VAR_oauth2_client_id: "$TF_VAR_OAUTH2_CLIENT_ID"
