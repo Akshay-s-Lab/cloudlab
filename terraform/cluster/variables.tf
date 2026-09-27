@@ -1,11 +1,13 @@
-variable "github_owner" {
-  description = "GitHub account that owns the CloudLab repository."
+variable "gitlab_owner" {
+  description = "GitLab namespace that owns the CloudLab repository."
   type        = string
+  default     = "KakatkarAkshay"
 }
 
-variable "github_repository" {
-  description = "Name of the CloudLab GitHub repository."
+variable "gitlab_repository" {
+  description = "Name of the CloudLab GitLab repository."
   type        = string
+  default     = "cloudlab"
 }
 
 variable "oci_region" {
@@ -50,4 +52,3 @@ variable "infisical_auth_method" {
     error_message = "infisical_auth_method must be either oidc or universal."
   }
 }
-

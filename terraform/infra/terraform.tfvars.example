@@ -16,8 +16,6 @@ infisical_host   = "https://eu.infisical.com"
 infisical_auth_method = "universal"
 cloudflare_zone            = "kakatkarakshay.dev"
 idrive_aws_region = "eu-central-2"
-github_owner      = "KakatkarAkshay"
-github_repository = "cloudlab"
 
 tenancy_1_vcn_cidr    = "10.0.0.0/16"
 tenancy_1_subnet_cidr = "10.0.0.0/24"

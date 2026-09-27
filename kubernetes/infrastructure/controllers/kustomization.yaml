@@ -14,3 +14,4 @@ resources:
   - authentik
   - infisical-kubernetes-auth.yaml
   - infisical-store.yaml
+  - gitlab-agent

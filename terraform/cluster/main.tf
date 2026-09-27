@@ -2,13 +2,6 @@ resource "tls_private_key" "flux_git" {
   algorithm = "ED25519"
 }
 
-resource "github_repository_deploy_key" "flux" {
-  repository = var.github_repository
-  title      = "flux-cloudlab-terraform"
-  key        = trimspace(tls_private_key.flux_git.public_key_openssh)
-  read_only  = false
-}
-
 resource "talos_machine_bootstrap" "cluster" {
   node                 = local.infra.bootstrap_node_private_ip
   endpoint             = local.infra.cluster_api_ip
