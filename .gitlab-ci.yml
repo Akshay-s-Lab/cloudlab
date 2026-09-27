@@ -55,6 +55,7 @@ variables:
     - export RUNNER_TEMP="$CI_PROJECT_DIR/.tmp"
     - mkdir -p "$RUNNER_TEMP"
     - export TF_VAR_oci_private_key="$(cat "$OCI_PRIVATE_KEY_FILE")"
+    - export TF_VAR_headlamp_homelab_kubeconfig="$(cat "$TF_VAR_HEADLAMP_HOMELAB_KUBECONFIG")"
     - install -m 600 "$OCI_PRIVATE_KEY_FILE" "$RUNNER_TEMP/oci_api_key.pem"
 
 gitleaks:
@@ -78,7 +79,7 @@ infra:
     - terraform -chdir=terraform/infra init -input=false -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid" -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid" -backend-config="fingerprint=$TF_VAR_oci_fingerprint" -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
     - terraform -chdir=terraform/infra validate
     - terraform -chdir=terraform/infra plan -input=false -no-color -out=tfplan
-    - if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then terraform -chdir=terraform/infra apply -input=false -no-color tfplan; fi
+    - if [ "$CI_PIPELINE_SOURCE" = "push" ] && [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then terraform -chdir=terraform/infra apply -input=false -no-color tfplan; fi
 
 cluster:
   extends: .terraform
@@ -94,7 +95,7 @@ cluster:
     - terraform -chdir=terraform/cluster init -input=false -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid" -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid" -backend-config="fingerprint=$TF_VAR_oci_fingerprint" -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
     - terraform -chdir=terraform/cluster validate
     - terraform -chdir=terraform/cluster plan -input=false -no-color -out=tfplan
-    - if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then terraform -chdir=terraform/cluster apply -input=false -no-color tfplan; fi
+    - if [ "$CI_PIPELINE_SOURCE" = "push" ] && [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then terraform -chdir=terraform/cluster apply -input=false -no-color tfplan; fi
 
 cluster-upgrade:
   extends: .terraform
