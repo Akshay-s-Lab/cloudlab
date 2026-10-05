@@ -33,7 +33,7 @@ spec:
       backupConcurrentLimit: 2
       csiAllowedTopologyKeys: topology.cloudlab.io/location
       createDefaultDiskLabeledNodes: true
-      defaultDataPath: /var/lib/longhorn
+      defaultDataPath: /var/mnt/longhorn
       defaultReplicaCount: 3
       replicaAutoBalance: best-effort
       restoreConcurrentLimit: 2
