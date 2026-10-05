@@ -125,15 +125,6 @@ data "talos_machine_configuration" "control_plane" {
       }
     }),
     yamlencode({
-      machine = {
-        nodeLabels = {
-          "node.kubernetes.io/exclude-from-external-load-balancers" = {
-            "$patch" = "delete"
-          }
-        }
-      }
-    }),
-    yamlencode({
       apiVersion = "v1alpha1"
       kind       = "UserVolumeConfig"
       name       = "local-path-provisioner"
