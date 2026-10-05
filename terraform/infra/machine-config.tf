@@ -68,14 +68,15 @@ data "talos_machine_configuration" "control_plane" {
     yamlencode({
       apiVersion = "v1alpha1"
       kind       = "KubeNodeConfig"
-      "$patch"   = "replace"
       labels = {
-        "node.longhorn.io/create-default-disk"  = "true"
-        "oci.oraclecloud.com/ip-family-ipv6"    = "true"
-        "topology.cloudlab.io/location"         = "oci"
-        "node-role.kubernetes.io/control-plane" = ""
+        "node.longhorn.io/create-default-disk"                    = "true"
+        "oci.oraclecloud.com/ip-family-ipv6"                      = "true"
+        "topology.cloudlab.io/location"                           = "oci"
+        "node.kubernetes.io/exclude-from-external-load-balancers" = { "$patch" = "delete" }
       }
-      taints = {}
+      taints = {
+        "node-role.kubernetes.io/control-plane" = { "$patch" = "delete" }
+      }
       nodeIP = {
         validSubnets = [var.tenancy_1_vcn_cidr, module.tenancy_1_vcn.ipv6_cidr_block, var.tenancy_2_vcn_cidr, module.tenancy_2_vcn.ipv6_cidr_block]
       }
