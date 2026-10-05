@@ -13,11 +13,6 @@ data "talos_machine_configuration" "control_plane" {
   config_patches = [
     yamlencode({
       machine = {
-        nodeLabels = {
-          "node.longhorn.io/create-default-disk" = "true"
-          "oci.oraclecloud.com/ip-family-ipv6"   = "true"
-          "topology.cloudlab.io/location"        = "oci"
-        }
         certSANs = local.cluster_api_addresses
         kernel = {
           modules = [
@@ -31,98 +26,101 @@ data "talos_machine_configuration" "control_plane" {
         time = {
           servers = ["169.254.169.254"]
         }
-        kubelet = {
-          extraArgs = {
-            rotate-server-certificates = "true"
-          }
-          extraConfig = {
-            evictionHard = {
-              "imagefs.available"  = "15%"
-              "imagefs.inodesFree" = "5%"
-              "memory.available"   = "1Gi"
-              "nodefs.available"   = "10%"
-              "nodefs.inodesFree"  = "5%"
-            }
-            kubeReserved = {
-              memory = "512Mi"
-            }
-            shutdownGracePeriod             = "0s"
-            shutdownGracePeriodCriticalPods = "0s"
-            shutdownGracePeriodByPodPriority = [
-              { priority = 0, shutdownGracePeriodSeconds = 120 },
-              { priority = 1000000000, shutdownGracePeriodSeconds = 30 },
-              { priority = 2000000000, shutdownGracePeriodSeconds = 20 },
-              { priority = 2000001000, shutdownGracePeriodSeconds = 20 },
-            ]
-            systemReserved = {
-              cpu                 = "50m"
-              "ephemeral-storage" = "256Mi"
-              memory              = "1Gi"
-              pid                 = "100"
-            }
-          }
-          extraMounts = [
-            {
-              destination = "/var/lib/longhorn"
-              source      = "/var/mnt/longhorn"
-              type        = "bind"
-              options     = ["bind", "rshared", "rw"]
-            },
-          ]
-          nodeIP = {
-            validSubnets = [
-              var.tenancy_1_vcn_cidr,
-              module.tenancy_1_vcn.ipv6_cidr_block,
-              var.tenancy_2_vcn_cidr,
-              module.tenancy_2_vcn.ipv6_cidr_block,
-            ]
-          }
-        }
       }
       cluster = {
-        allowSchedulingOnControlPlanes = true
-        network = {
-          podSubnets     = var.kubernetes_pod_subnets
-          serviceSubnets = var.kubernetes_service_subnets
-        }
-        apiServer = {
-          certSANs = local.cluster_api_addresses
-          extraArgs = {
-            oidc-client-id       = "kubernetes"
-            oidc-groups-claim    = "groups"
-            oidc-groups-prefix   = "authentik:"
-            oidc-issuer-url      = "https://auth.kakatkarakshay.dev/application/o/kubernetes/"
-            oidc-username-claim  = "preferred_username"
-            oidc-username-prefix = "authentik:"
-          }
-        }
-        controllerManager = {
-          extraArgs = {
-            bind-address = "0.0.0.0"
-          }
-        }
         etcd = {
-          advertisedSubnets = [
-            var.tenancy_1_vcn_cidr,
-            module.tenancy_1_vcn.ipv6_cidr_block,
-            var.tenancy_2_vcn_cidr,
-            module.tenancy_2_vcn.ipv6_cidr_block,
-          ]
-          extraArgs = {
-            listen-metrics-urls = "http://0.0.0.0:2381"
-          }
-        }
-        proxy = {
-          extraArgs = {
-            metrics-bind-address = "0.0.0.0:10249"
-          }
-        }
-        scheduler = {
-          extraArgs = {
-            bind-address = "0.0.0.0"
-          }
+          advertisedSubnets = [var.tenancy_1_vcn_cidr, module.tenancy_1_vcn.ipv6_cidr_block, var.tenancy_2_vcn_cidr, module.tenancy_2_vcn.ipv6_cidr_block]
+          extraArgs         = { listen-metrics-urls = "http://0.0.0.0:2381" }
         }
       }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeletConfig"
+      extraArgs  = { rotate-server-certificates = "true" }
+      config = {
+        evictionHard = {
+          "imagefs.available"  = "15%"
+          "imagefs.inodesFree" = "5%"
+          "memory.available"   = "1Gi"
+          "nodefs.available"   = "10%"
+          "nodefs.inodesFree"  = "5%"
+        }
+        kubeReserved = {
+          memory = "512Mi"
+        }
+        shutdownGracePeriod             = "0s"
+        shutdownGracePeriodCriticalPods = "0s"
+        shutdownGracePeriodByPodPriority = [
+          { priority = 0, shutdownGracePeriodSeconds = 120 },
+          { priority = 1000000000, shutdownGracePeriodSeconds = 30 },
+          { priority = 2000000000, shutdownGracePeriodSeconds = 20 },
+          { priority = 2000001000, shutdownGracePeriodSeconds = 20 },
+        ]
+        systemReserved = {
+          cpu                 = "50m"
+          "ephemeral-storage" = "256Mi"
+          memory              = "1Gi"
+          pid                 = "100"
+        }
+      }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeNodeConfig"
+      labels = {
+        "node.longhorn.io/create-default-disk"                    = "true"
+        "oci.oraclecloud.com/ip-family-ipv6"                      = "true"
+        "topology.cloudlab.io/location"                           = "oci"
+        "node.kubernetes.io/exclude-from-external-load-balancers" = { "$patch" = "delete" }
+      }
+      taints = { "$patch" = "replace" }
+      nodeIP = {
+        validSubnets = [var.tenancy_1_vcn_cidr, module.tenancy_1_vcn.ipv6_cidr_block, var.tenancy_2_vcn_cidr, module.tenancy_2_vcn.ipv6_cidr_block]
+      }
+    }),
+    yamlencode({
+      apiVersion     = "v1alpha1"
+      kind           = "KubeNetworkConfig"
+      podSubnets     = var.kubernetes_pod_subnets
+      serviceSubnets = var.kubernetes_service_subnets
+    }),
+    yamlencode({
+      apiVersion    = "v1alpha1"
+      kind          = "KubeAPIServerConfig"
+      certExtraSANs = local.cluster_api_addresses
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeAuthenticationConfig"
+      configuration = {
+        jwt = [{
+          issuer = {
+            url                 = "https://auth.kakatkarakshay.dev/application/o/kubernetes/"
+            audiences           = ["kubernetes"]
+            audienceMatchPolicy = "MatchAny"
+          }
+          claimMappings = {
+            username = { claim = "preferred_username", prefix = "authentik:" }
+            groups   = { claim = "groups", prefix = "authentik:" }
+          }
+        }]
+      }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeControllerManagerConfig"
+      extraArgs  = { bind-address = "0.0.0.0" }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeSchedulerConfig"
+      extraArgs  = { bind-address = "0.0.0.0" }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeProxyConfig"
+      config     = { metricsBindAddress = "0.0.0.0:10249" }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
@@ -135,6 +133,7 @@ data "talos_machine_configuration" "control_plane" {
       kind       = "UserVolumeConfig"
       name       = "longhorn"
       volumeType = "directory"
+      mount      = { secure = false }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
@@ -160,11 +159,6 @@ data "talos_machine_configuration" "worker" {
   config_patches = [
     yamlencode({
       machine = {
-        nodeLabels = {
-          "node.longhorn.io/create-default-disk" = "true"
-          "oci.oraclecloud.com/ip-family-ipv6"   = "true"
-          "topology.cloudlab.io/location"        = "oci"
-        }
         certSANs = local.cluster_api_addresses
         kernel = {
           modules = [
@@ -178,65 +172,56 @@ data "talos_machine_configuration" "worker" {
         time = {
           servers = ["169.254.169.254"]
         }
-        kubelet = {
-          extraArgs = {
-            rotate-server-certificates = "true"
-          }
-          extraConfig = {
-            evictionHard = {
-              "imagefs.available"  = "15%"
-              "imagefs.inodesFree" = "5%"
-              "memory.available"   = "1Gi"
-              "nodefs.available"   = "10%"
-              "nodefs.inodesFree"  = "5%"
-            }
-            kubeReserved = {
-              memory = "512Mi"
-            }
-            shutdownGracePeriod             = "0s"
-            shutdownGracePeriodCriticalPods = "0s"
-            shutdownGracePeriodByPodPriority = [
-              { priority = 0, shutdownGracePeriodSeconds = 120 },
-              { priority = 1000000000, shutdownGracePeriodSeconds = 30 },
-              { priority = 2000000000, shutdownGracePeriodSeconds = 20 },
-              { priority = 2000001000, shutdownGracePeriodSeconds = 20 },
-            ]
-            systemReserved = {
-              cpu                 = "50m"
-              "ephemeral-storage" = "256Mi"
-              memory              = "1Gi"
-              pid                 = "100"
-            }
-          }
-          extraMounts = [
-            {
-              destination = "/var/lib/longhorn"
-              source      = "/var/mnt/longhorn"
-              type        = "bind"
-              options     = ["bind", "rshared", "rw"]
-            },
-          ]
-          nodeIP = {
-            validSubnets = [
-              var.tenancy_1_vcn_cidr,
-              module.tenancy_1_vcn.ipv6_cidr_block,
-              var.tenancy_2_vcn_cidr,
-              module.tenancy_2_vcn.ipv6_cidr_block,
-            ]
-          }
+      }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeletConfig"
+      extraArgs  = { rotate-server-certificates = "true" }
+      config = {
+        evictionHard = {
+          "imagefs.available"  = "15%"
+          "imagefs.inodesFree" = "5%"
+          "memory.available"   = "1Gi"
+          "nodefs.available"   = "10%"
+          "nodefs.inodesFree"  = "5%"
+        }
+        kubeReserved = {
+          memory = "512Mi"
+        }
+        shutdownGracePeriod             = "0s"
+        shutdownGracePeriodCriticalPods = "0s"
+        shutdownGracePeriodByPodPriority = [
+          { priority = 0, shutdownGracePeriodSeconds = 120 },
+          { priority = 1000000000, shutdownGracePeriodSeconds = 30 },
+          { priority = 2000000000, shutdownGracePeriodSeconds = 20 },
+          { priority = 2000001000, shutdownGracePeriodSeconds = 20 },
+        ]
+        systemReserved = {
+          cpu                 = "50m"
+          "ephemeral-storage" = "256Mi"
+          memory              = "1Gi"
+          pid                 = "100"
         }
       }
-      cluster = {
-        network = {
-          podSubnets     = var.kubernetes_pod_subnets
-          serviceSubnets = var.kubernetes_service_subnets
-        }
-        proxy = {
-          extraArgs = {
-            metrics-bind-address = "0.0.0.0:10249"
-          }
-        }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeNodeConfig"
+      labels = {
+        "node.longhorn.io/create-default-disk" = "true"
+        "oci.oraclecloud.com/ip-family-ipv6"   = "true"
+        "topology.cloudlab.io/location"        = "oci"
       }
+      nodeIP = {
+        validSubnets = [var.tenancy_1_vcn_cidr, module.tenancy_1_vcn.ipv6_cidr_block, var.tenancy_2_vcn_cidr, module.tenancy_2_vcn.ipv6_cidr_block]
+      }
+    }),
+    yamlencode({
+      apiVersion     = "v1alpha1"
+      kind           = "KubeNetworkConfig"
+      podSubnets     = var.kubernetes_pod_subnets
+      serviceSubnets = var.kubernetes_service_subnets
     }),
     yamlencode({
       apiVersion = "v1alpha1"
@@ -249,6 +234,7 @@ data "talos_machine_configuration" "worker" {
       kind       = "UserVolumeConfig"
       name       = "longhorn"
       volumeType = "directory"
+      mount      = { secure = false }
     }),
     yamlencode({
       apiVersion = "v1alpha1"

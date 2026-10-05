@@ -26,13 +26,9 @@ resource "talos_machine_configuration_apply" "node" {
   )
   config_patches = [
     yamlencode({
-      machine = {
-        kubelet = {
-          extraArgs = {
-            provider-id = "oci://${each.value.instance_id}"
-          }
-        }
-      }
+      apiVersion = "v1alpha1"
+      kind       = "KubeletConfig"
+      extraArgs  = { provider-id = "oci://${each.value.instance_id}" }
     }),
   ]
 }
