@@ -5,8 +5,7 @@ metadata:
   namespace: ssh-relay
 data:
   relay.conf: |
-    HostKey /relay-host-keys/ssh_host_ed25519_key
-    AuthorizedKeysFile /relay-keys/authorized_keys
+    AuthorizedKeysFile /etc/ssh/relay_authorized_keys
     KbdInteractiveAuthentication no
     PermitRootLogin no
     AllowUsers relay

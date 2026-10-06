@@ -23,6 +23,8 @@ spec:
       retries: 3
   values:
     deployment:
+      securityContext:
+        fsGroup: 911
       containerSecurityContext:
         readOnlyRootFilesystem: false
         runAsNonRoot: false
@@ -67,7 +69,7 @@ spec:
         host-keys:
           secret:
             secretName: ssh-relay-host-keys
-            defaultMode: 0600
+            defaultMode: 0440
         config:
           configMap:
             name: ssh-relay
@@ -79,13 +81,14 @@ spec:
         data:
           mountPath: /config
         host-keys:
-          mountPath: /relay-host-keys
+          mountPath: /config/ssh_host_keys
           readOnly: true
         config:
           mountPath: /config/sshd/sshd_config.d
           readOnly: true
         keys:
-          mountPath: /relay-keys
+          mountPath: /etc/ssh/relay_authorized_keys
+          subPath: authorized_keys
           readOnly: true
     service:
       type: LoadBalancer
