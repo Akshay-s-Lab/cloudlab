@@ -63,8 +63,11 @@ spec:
           memory: 256Mi
       volumes:
         data:
-          persistentVolumeClaim:
-            claimName: ssh-relay
+          emptyDir: {}
+        host-keys:
+          secret:
+            secretName: ssh-relay-host-keys
+            defaultMode: 0600
         config:
           configMap:
             name: ssh-relay
@@ -75,6 +78,9 @@ spec:
       volumeMounts:
         data:
           mountPath: /config
+        host-keys:
+          mountPath: /relay-host-keys
+          readOnly: true
         config:
           mountPath: /config/sshd/sshd_config.d
           readOnly: true
