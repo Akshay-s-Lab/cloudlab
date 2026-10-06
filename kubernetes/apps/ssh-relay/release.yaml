@@ -1,0 +1,93 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ssh-relay
+  namespace: flux-system
+spec:
+  interval: 30m
+  releaseName: ssh-relay
+  targetNamespace: ssh-relay
+  chart:
+    spec:
+      chart: application
+      version: 9.3.2
+      interval: 24h
+      sourceRef:
+        kind: HelmRepository
+        name: stakater
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    deployment:
+      containerSecurityContext:
+        readOnlyRootFilesystem: false
+        runAsNonRoot: false
+      replicas: 1
+      strategy:
+        type: Recreate
+      image:
+        repository: lscr.io/linuxserver/openssh-server
+        tag: 10.3_p1-r1-ls238@sha256:46f115de7c251558297e7e87566fc3fc08544b63e55502b5cf294454db5d29d1
+      env:
+        USER_NAME:
+          value: relay
+        PASSWORD_ACCESS:
+          value: "false"
+        SUDO_ACCESS:
+          value: "false"
+        LISTEN_PORT:
+          value: "22"
+        TZ:
+          value: Asia/Kolkata
+      ports:
+        - name: ssh
+          containerPort: 22
+      readinessProbe:
+        enabled: true
+        tcpSocket:
+          port: ssh
+      livenessProbe:
+        enabled: true
+        tcpSocket:
+          port: ssh
+        initialDelaySeconds: 30
+      resources:
+        requests:
+          cpu: 25m
+          memory: 64Mi
+        limits:
+          memory: 256Mi
+      volumes:
+        data:
+          persistentVolumeClaim:
+            claimName: ssh-relay
+        config:
+          configMap:
+            name: ssh-relay
+        keys:
+          secret:
+            secretName: ssh-relay-keys
+            defaultMode: 0444
+      volumeMounts:
+        data:
+          mountPath: /config
+        config:
+          mountPath: /config/sshd/sshd_config.d
+          readOnly: true
+        keys:
+          mountPath: /relay-keys
+          readOnly: true
+    service:
+      type: LoadBalancer
+      annotations:
+        oci.oraclecloud.com/load-balancer-type: nlb
+        external-dns.kubernetes.io/hostname: ssh-relay.kakatkarakshay.dev
+      ports:
+        - name: ssh
+          port: 22
+          targetPort: ssh
+          protocol: TCP

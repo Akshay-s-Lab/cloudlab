@@ -21,6 +21,19 @@ resource "oci_core_security_list" "nlb" {
     source      = "0.0.0.0/0"
     source_type = "CIDR_BLOCK"
     stateless   = false
+    description = "SSH relay"
+
+    tcp_options {
+      min = 22
+      max = 22
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "6"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
     description = "Kubernetes API"
 
     tcp_options {

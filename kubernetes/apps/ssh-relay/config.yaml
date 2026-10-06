@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ssh-relay
+  namespace: ssh-relay
+data:
+  relay.conf: |
+    AuthorizedKeysFile /relay-keys/authorized_keys
+    KbdInteractiveAuthentication no
+    PermitRootLogin no
+    AllowUsers relay
+    AllowTcpForwarding yes
+    GatewayPorts no
+    PermitOpen 127.0.0.1:2222
+    PermitListen 127.0.0.1:2222
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTTY no
+    MaxSessions 0
+    ClientAliveInterval 30
+    ClientAliveCountMax 3
