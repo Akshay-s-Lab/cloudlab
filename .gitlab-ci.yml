@@ -157,7 +157,7 @@ infra-destroy:
 renovate:
   stage: dependencies
   image:
-    name: renovate/renovate:44.144.1
+    name: renovate/renovate:44.145.0
     entrypoint: [""]
   resource_group: renovate
   variables:
