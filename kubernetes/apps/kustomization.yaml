@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - blocky
   - codex-lb
+  - downloads
   - headlamp
   - postgresql
   - ssh-relay

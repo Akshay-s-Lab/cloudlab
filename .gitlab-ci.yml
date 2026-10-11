@@ -37,6 +37,7 @@ variables:
   TF_VAR_thanos_bucket: "$TF_VAR_THANOS_BUCKET"
   TF_VAR_github_packages_token: "$TF_VAR_GITHUB_PACKAGES_TOKEN"
   TF_VAR_codex_lb_encryption_key: "$TF_VAR_CODEX_LB_ENCRYPTION_KEY"
+  TF_VAR_downloads_wif_credentials: "$TF_VAR_DOWNLOADS_WIF_CREDENTIALS"
   TF_VAR_authentik_secret_key: "$TF_VAR_AUTHENTIK_SECRET_KEY"
   TF_VAR_authentik_root_email: "$TF_VAR_AUTHENTIK_ROOT_EMAIL"
   TF_VAR_volsync_restic_password: "$TF_VAR_VOLSYNC_RESTIC_PASSWORD"
