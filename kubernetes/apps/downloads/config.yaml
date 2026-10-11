@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: downloads-config
+  namespace: downloads
+data:
+  rclone.conf: |
+    [downloads]
+    type = drive
+    env_auth = true
+    scope = drive.readonly
+    root_folder_id = 1Uw8dHbw2-UgG2s4q3ds7GJtvZHgjSDW1
+    skip_shortcuts = true
+  GOOGLE_APPLICATION_CREDENTIALS: /config/google/credentials.json
+  RCLONE_CONFIG: /config/rclone/rclone.conf
