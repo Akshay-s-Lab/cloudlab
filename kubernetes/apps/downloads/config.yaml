@@ -13,3 +13,4 @@ data:
     skip_shortcuts = true
   GOOGLE_APPLICATION_CREDENTIALS: /config/google/credentials.json
   RCLONE_CONFIG: /config/rclone/rclone.conf
+  RCLONE_DIR_CACHE_TIME: 30s
