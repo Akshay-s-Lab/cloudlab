@@ -4,7 +4,7 @@ metadata:
   name: downloads
   namespace: downloads
   annotations:
-    external-dns.kubernetes.io/cloudflare-proxied: "false"
+    external-dns.kubernetes.io/cloudflare-proxied: "true"
 spec:
   parentRefs:
     - name: downloads
