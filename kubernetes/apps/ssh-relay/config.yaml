@@ -5,7 +5,7 @@ metadata:
   namespace: ssh-relay
 data:
   relay.conf: |
-    AuthorizedKeysFile /etc/ssh/relay_authorized_keys /config/sshd/sshd_config.d/mac-mini-authorized-keys
+    AuthorizedKeysFile /etc/ssh/relay_authorized_keys /etc/ssh/mac-mini-authorized-keys
     KbdInteractiveAuthentication no
     PermitRootLogin no
     AllowUsers relay
