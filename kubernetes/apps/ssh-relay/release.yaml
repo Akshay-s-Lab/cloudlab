@@ -70,6 +70,9 @@ spec:
           secret:
             secretName: ssh-relay-host-keys
             defaultMode: 0440
+        mac-mini-key:
+          configMap:
+            name: ssh-relay
         config:
           configMap:
             name: ssh-relay
@@ -85,6 +88,10 @@ spec:
           readOnly: true
         config:
           mountPath: /config/sshd/sshd_config.d
+          readOnly: true
+        mac-mini-key:
+          mountPath: /etc/ssh/mac-mini-authorized-keys
+          subPath: mac-mini-authorized-keys
           readOnly: true
         keys:
           mountPath: /etc/ssh/relay_authorized_keys
