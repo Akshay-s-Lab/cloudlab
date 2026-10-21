@@ -95,6 +95,7 @@ spec:
       annotations:
         oci.oraclecloud.com/load-balancer-type: nlb
         external-dns.kubernetes.io/hostname: ssh-relay.kakatkarakshay.dev
+        external-dns.kubernetes.io/cloudflare-proxied: "false"
       ports:
         - name: ssh
           port: 22
