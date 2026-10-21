@@ -5,7 +5,7 @@ metadata:
   namespace: ssh-relay
 data:
   relay.conf: |
-    AuthorizedKeysFile /etc/ssh/relay_authorized_keys
+    AuthorizedKeysFile /etc/ssh/relay_authorized_keys /config/sshd/sshd_config.d/mac-mini-authorized-keys
     KbdInteractiveAuthentication no
     PermitRootLogin no
     AllowUsers relay
@@ -19,3 +19,5 @@ data:
     MaxSessions 0
     ClientAliveInterval 30
     ClientAliveCountMax 3
+  mac-mini-authorized-keys: |
+    restrict,port-forwarding,permitopen="127.0.0.1:2222",permitlisten="127.0.0.1:2222",command="/bin/false" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEMdr8sIBnUo7sQidLvRbHDmQJ1R84F34IWJ6bgttYmU mac-mini-relay-tunnel
