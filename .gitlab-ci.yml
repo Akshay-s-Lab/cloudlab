@@ -39,7 +39,6 @@ variables:
   TF_VAR_codex_lb_encryption_key: "$TF_VAR_CODEX_LB_ENCRYPTION_KEY"
   TF_VAR_authentik_secret_key: "$TF_VAR_AUTHENTIK_SECRET_KEY"
   TF_VAR_authentik_root_email: "$TF_VAR_AUTHENTIK_ROOT_EMAIL"
-  TF_VAR_volsync_restic_password: "$TF_VAR_VOLSYNC_RESTIC_PASSWORD"
   TF_VAR_tailscale_client_secret: "$TF_VAR_TAILSCALE_CLIENT_SECRET"
   TF_VAR_headlamp_homelab_kubeconfig: "$TF_VAR_HEADLAMP_HOMELAB_KUBECONFIG"
   CLOUDFLARE_API_TOKEN: "$CLOUDFLARE_API_TOKEN_VALUE"

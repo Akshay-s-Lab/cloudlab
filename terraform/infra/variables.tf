@@ -168,12 +168,6 @@ variable "authentik_secret_key" {
   sensitive   = true
 }
 
-variable "volsync_restic_password" {
-  description = "Encryption key for the VolSync restic repositories; losing it makes every backup unrecoverable."
-  type        = string
-  sensitive   = true
-}
-
 variable "cluster_name" {
   description = "Talos and Kubernetes cluster name."
   type        = string

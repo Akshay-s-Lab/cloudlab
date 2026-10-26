@@ -147,12 +147,6 @@ output "idrive_aws_region" {
   value       = var.idrive_aws_region
 }
 
-output "volsync_restic_password" {
-  description = "VolSync restic repository password; must match across clusters or backups become unreadable."
-  value       = var.volsync_restic_password
-  sensitive   = true
-}
-
 output "immich_oauth_client_id" {
   description = "OAuth client ID shared by Authentik and the homelab Immich deployment."
   value       = random_password.immich_oauth_client_id.result
