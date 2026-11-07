@@ -45,8 +45,15 @@ resource "talos_cluster_kubeconfig" "cluster" {
   }
 }
 
+resource "github_repository_deploy_key" "flux" {
+  repository = var.github_repository
+  title      = "flux-cloudlab-terraform"
+  key        = trimspace(tls_private_key.flux_git.public_key_openssh)
+  read_only  = false
+}
+
 resource "flux_bootstrap_git" "cluster" {
-  depends_on = [talos_cluster_kubeconfig.cluster]
+  depends_on = [talos_cluster_kubeconfig.cluster, github_repository_deploy_key.flux]
 
   embedded_manifests     = true
   kustomization_override = file("${path.module}/flux-kustomization.yaml")

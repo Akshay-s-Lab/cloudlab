@@ -1,11 +1,11 @@
-variable "gitlab_owner" {
-  description = "GitLab namespace that owns the CloudLab repository."
+variable "github_owner" {
+  description = "GitHub organization that owns the CloudLab repository."
   type        = string
-  default     = "KakatkarAkshay"
+  default     = "Akshay-s-Lab"
 }
 
-variable "gitlab_repository" {
-  description = "Name of the CloudLab GitLab repository."
+variable "github_repository" {
+  description = "Name of the CloudLab GitHub repository."
   type        = string
   default     = "cloudlab"
 }
