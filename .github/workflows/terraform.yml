@@ -25,7 +25,7 @@ concurrency:
 jobs:
   infra:
     name: ${{ github.event_name == 'pull_request' && 'Infra Plan' || 'Infra Plan and Apply' }}
-    runs-on: homelab-infra
+    runs-on: cloudlab-infra
     defaults:
       run:
         working-directory: terraform/infra
@@ -109,7 +109,7 @@ jobs:
   cluster:
     name: ${{ github.event_name == 'pull_request' && 'Cluster Plan' || 'Cluster Plan and Apply' }}
     needs: infra
-    runs-on: homelab-infra
+    runs-on: cloudlab-infra
     defaults:
       run:
         working-directory: terraform/cluster

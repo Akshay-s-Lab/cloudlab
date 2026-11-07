@@ -18,7 +18,7 @@ concurrency:
 jobs:
   upgrade:
     name: Upgrade Cluster
-    runs-on: homelab-infra
+    runs-on: cloudlab-infra
     timeout-minutes: 90
     defaults:
       run:
