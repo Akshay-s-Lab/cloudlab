@@ -4,4 +4,3 @@ resources:
   - codex-lb
   - headlamp
   - ssh-relay
-  - termix

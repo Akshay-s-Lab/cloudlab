@@ -14,9 +14,6 @@ spec:
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
       namespace: codex-lb
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: termix
   to:
     - group: ""
       kind: Service
