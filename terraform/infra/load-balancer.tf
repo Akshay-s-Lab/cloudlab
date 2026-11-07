@@ -112,32 +112,6 @@ resource "oci_core_security_list" "nlb" {
     source      = "0.0.0.0/0"
     source_type = "CIDR_BLOCK"
     stateless   = false
-    description = "DNS-over-TLS ingress"
-
-    tcp_options {
-      min = 853
-      max = 853
-    }
-  }
-
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "::/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    description = "DNS-over-TLS ingress over IPv6"
-
-    tcp_options {
-      min = 853
-      max = 853
-    }
-  }
-
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
     description = "Talos API"
 
     tcp_options {
@@ -250,32 +224,6 @@ resource "oci_core_security_list" "nlb_tenancy_2" {
     tcp_options {
       min = 443
       max = 443
-    }
-  }
-
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    description = "DNS-over-TLS ingress"
-
-    tcp_options {
-      min = 853
-      max = 853
-    }
-  }
-
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "::/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
-    description = "DNS-over-TLS ingress over IPv6"
-
-    tcp_options {
-      min = 853
-      max = 853
     }
   }
 

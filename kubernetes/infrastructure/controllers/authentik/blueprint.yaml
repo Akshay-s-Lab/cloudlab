@@ -266,47 +266,23 @@ data:
           meta_launch_url: https://codex.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/openai.svg
 
-      - model: authentik_providers_proxy.proxyprovider
-        id: blocky
-        identifiers:
-          name: blocky
-        attrs:
-          mode: forward_single
-          external_host: https://blocky.kakatkarakshay.dev
-          authorization_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
-          invalidation_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        state: absent
         identifiers:
           slug: blocky
-        attrs:
-          name: Blocky
-          provider: !KeyOf blocky
-          meta_description: DNS resolver and ad blocker
-          meta_launch_url: https://blocky.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/blocky.svg
-
       - model: authentik_providers_proxy.proxyprovider
-        id: dns-credential-gateway
+        state: absent
         identifiers:
-          name: dns-credential-gateway
-        attrs:
-          mode: forward_single
-          external_host: https://dns-config.kakatkarakshay.dev
-          authorization_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
-          invalidation_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          name: blocky
+
       - model: authentik_core.application
+        state: absent
         identifiers:
           slug: dns-credential-gateway
-        attrs:
-          name: Private DNS
-          provider: !KeyOf dns-credential-gateway
-          meta_description: Provision authenticated encrypted DNS credentials
-          meta_launch_url: https://dns-config.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/blocky.svg
+      - model: authentik_providers_proxy.proxyprovider
+        state: absent
+        identifiers:
+          name: dns-credential-gateway
 
       - model: authentik_providers_proxy.proxyprovider
         id: traefik
@@ -350,26 +326,14 @@ data:
           meta_launch_url: https://node-red.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/node-red.svg
 
-      - model: authentik_providers_proxy.proxyprovider
-        id: blocky-homelab
-        identifiers:
-          name: blocky-homelab
-        attrs:
-          mode: forward_single
-          external_host: https://blocky-homelab.kakatkarakshay.dev
-          authorization_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
-          invalidation_flow:
-            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        state: absent
         identifiers:
           slug: blocky-homelab
-        attrs:
-          name: Blocky (Homelab)
-          provider: !KeyOf blocky-homelab
-          meta_description: DNS resolver and ad blocker
-          meta_launch_url: https://blocky-homelab.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/blocky.svg
+      - model: authentik_providers_proxy.proxyprovider
+        state: absent
+        identifiers:
+          name: blocky-homelab
 
       - model: authentik_providers_proxy.proxyprovider
         id: bluebubbles
@@ -464,7 +428,6 @@ data:
             - !KeyOf node-red
             - !KeyOf immich-accelerator
             - !KeyOf bluebubbles
-            - !KeyOf blocky-homelab
             - !KeyOf longhorn-homelab
             - !KeyOf traefik-homelab
           config:
@@ -484,8 +447,6 @@ data:
             - !KeyOf termix
             - !KeyOf longhorn
             - !KeyOf codex
-            - !KeyOf blocky
-            - !KeyOf dns-credential-gateway
             - !KeyOf traefik
           config:
             authentik_host: https://auth.kakatkarakshay.dev
