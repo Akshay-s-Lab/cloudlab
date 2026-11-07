@@ -79,15 +79,6 @@ data:
           meta_launch_url: https://headlamp.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/headlamp.svg
 
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: termix
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: termix
-
       - model: authentik_providers_oauth2.oauth2provider
         id: kubernetes
         identifiers:
@@ -126,19 +117,6 @@ data:
           meta_description: Kubernetes authentication
           meta_launch_url: https://headlamp.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/kubernetes.svg
-
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: immich
-      - model: authentik_providers_oauth2.oauth2provider
-        state: absent
-        identifiers:
-          name: immich
-      - model: authentik_providers_oauth2.scopemapping
-        state: absent
-        identifiers:
-          name: Immich role
 
       - model: authentik_providers_oauth2.oauth2provider
         id: home-assistant
@@ -215,24 +193,6 @@ data:
           meta_launch_url: https://codex.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/openai.svg
 
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: blocky
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: blocky
-
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: dns-credential-gateway
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: dns-credential-gateway
-
       - model: authentik_providers_proxy.proxyprovider
         id: traefik
         identifiers:
@@ -274,15 +234,6 @@ data:
           meta_description: Flow based automation
           meta_launch_url: https://node-red.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/node-red.svg
-
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: blocky-homelab
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: blocky-homelab
 
       - model: authentik_providers_proxy.proxyprovider
         id: bluebubbles
@@ -346,15 +297,6 @@ data:
           meta_description: Ingress controller dashboard
           meta_launch_url: https://homelab.kakatkarakshay.dev/dashboard/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/traefik.svg
-
-      - model: authentik_core.application
-        state: absent
-        identifiers:
-          slug: immich-accelerator
-      - model: authentik_providers_proxy.proxyprovider
-        state: absent
-        identifiers:
-          name: immich-accelerator
 
       - model: authentik_outposts.outpost
         identifiers:
