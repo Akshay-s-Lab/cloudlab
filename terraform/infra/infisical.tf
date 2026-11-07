@@ -3,22 +3,6 @@ resource "infisical_project" "cloudlab" {
   slug = "cloudlab"
 }
 
-resource "infisical_identity" "terraform" {
-  name   = "Terraform"
-  org_id = var.infisical_org_id
-  role   = "admin"
-}
-
-resource "infisical_project_identity" "terraform" {
-  project_id     = infisical_project.cloudlab.id
-  identity_id    = infisical_identity.terraform.id
-  adopt_existing = true
-
-  roles = [
-    { role_slug = "admin" },
-  ]
-}
-
 resource "infisical_identity" "external_secrets" {
   name                  = "cloudlab-eso"
   org_id                = var.infisical_org_id
