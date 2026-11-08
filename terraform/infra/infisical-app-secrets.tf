@@ -199,6 +199,26 @@ resource "infisical_secret" "codex_lb_encryption_key" {
   value        = var.codex_lb_encryption_key
 }
 
+resource "infisical_secret_folder" "frp" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = infisical_secret_folder.apps.path
+  name             = "frp"
+}
+
+resource "random_password" "frp_auth_token" {
+  length  = 64
+  special = false
+}
+
+resource "infisical_secret" "frp_auth_token" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.frp.path
+  name         = "AUTH_TOKEN"
+  value        = random_password.frp_auth_token.result
+}
+
 resource "infisical_secret_folder" "headlamp" {
   project_id       = infisical_project.cloudlab.id
   environment_slug = var.infisical_environment_slug

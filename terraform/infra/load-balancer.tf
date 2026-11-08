@@ -21,11 +21,11 @@ resource "oci_core_security_list" "nlb" {
     source      = "0.0.0.0/0"
     source_type = "CIDR_BLOCK"
     stateless   = false
-    description = "SSH relay"
+    description = "frp server"
 
     tcp_options {
-      min = 22
-      max = 22
+      min = 7000
+      max = 7000
     }
   }
 
