@@ -9,6 +9,5 @@ data:
     auth.method = "token"
     auth.token = "{{ .Envs.FRP_AUTH_TOKEN }}"
     transport.tls.force = true
-    allowPorts = [{ single = 7000 }]
     log.to = "console"
     log.level = "info"
