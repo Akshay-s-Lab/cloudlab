@@ -21,19 +21,6 @@ resource "oci_core_security_list" "nlb" {
     source      = "0.0.0.0/0"
     source_type = "CIDR_BLOCK"
     stateless   = false
-    description = "frp server"
-
-    tcp_options {
-      min = 7000
-      max = 7000
-    }
-  }
-
-  ingress_security_rules {
-    protocol    = "6"
-    source      = "0.0.0.0/0"
-    source_type = "CIDR_BLOCK"
-    stateless   = false
     description = "Kubernetes API"
 
     tcp_options {
