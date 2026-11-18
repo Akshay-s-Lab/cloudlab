@@ -37,6 +37,8 @@ spec:
     backend:
       split:
         management:
+          server:
+            dnsDomain: lab.internal
           persistence:
             storageClass: longhorn
           config:
