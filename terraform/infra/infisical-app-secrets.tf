@@ -244,3 +244,68 @@ resource "infisical_secret" "loki_ca_cert" {
   name         = "CA_CERT"
   value        = tls_self_signed_cert.loki_ca.cert_pem
 }
+
+resource "infisical_secret_folder" "netbird" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = infisical_secret_folder.apps.path
+  name             = "netbird"
+}
+
+resource "random_bytes" "netbird_datastore_encryption_key" {
+  length = 32
+}
+
+resource "infisical_secret" "netbird_datastore_encryption_key" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.netbird.path
+  name         = "DATASTORE_ENCRYPTION_KEY"
+  value        = random_bytes.netbird_datastore_encryption_key.base64
+}
+
+resource "random_password" "netbird_relay_auth_secret" {
+  length  = 64
+  special = false
+}
+
+resource "infisical_secret" "netbird_relay_auth_secret" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.netbird.path
+  name         = "RELAY_AUTH_SECRET"
+  value        = random_password.netbird_relay_auth_secret.result
+}
+
+resource "random_id" "netbird_idp_session_cookie_encryption_key" {
+  byte_length = 16
+}
+
+resource "infisical_secret" "netbird_idp_session_cookie_encryption_key" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.netbird.path
+  name         = "IDP_SESSION_COOKIE_ENCRYPTION_KEY"
+  value        = random_id.netbird_idp_session_cookie_encryption_key.hex
+}
+
+resource "random_password" "netbird_owner_password" {
+  length  = 32
+  special = false
+}
+
+resource "infisical_secret" "netbird_owner_password" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.netbird.path
+  name         = "OWNER_PASSWORD"
+  value        = random_password.netbird_owner_password.result
+}
+
+resource "infisical_secret" "netbird_owner_password_hash" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.netbird.path
+  name         = "OWNER_PASSWORD_HASH"
+  value        = random_password.netbird_owner_password.bcrypt_hash
+}
