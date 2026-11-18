@@ -112,6 +112,9 @@ spec:
         expose:
           default: true
           scorpion: true
+        transport:
+          respondingTimeouts:
+            readTimeout: 0s
         forwardedHeaders:
           trustedIPs:
             - 10.244.0.0/16
