@@ -7,10 +7,6 @@ spec:
   interval: 30m
   releaseName: netbird
   targetNamespace: netbird
-  valuesFrom:
-    - kind: Secret
-      name: netbird-owner
-      valuesKey: values.yaml
   chart:
     spec:
       chart: netbird
@@ -66,10 +62,7 @@ spec:
                 - https://netbird.kakatkarakshay.dev/nb-silent-auth
               dashboardPostLogoutRedirectURIs:
                 - https://netbird.kakatkarakshay.dev/
-              owner:
-                passwordRef:
-                  name: netbird-credentials
-                  key: owner-password-hash
+              localAuthDisabled: true
           resources:
             requests:
               cpu: 25m

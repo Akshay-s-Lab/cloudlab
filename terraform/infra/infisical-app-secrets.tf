@@ -289,27 +289,6 @@ resource "infisical_secret" "netbird_idp_session_cookie_encryption_key" {
   value        = random_id.netbird_idp_session_cookie_encryption_key.hex
 }
 
-resource "random_password" "netbird_owner_password" {
-  length  = 32
-  special = false
-}
-
-resource "infisical_secret" "netbird_owner_password" {
-  workspace_id = infisical_project.cloudlab.id
-  env_slug     = var.infisical_environment_slug
-  folder_path  = infisical_secret_folder.netbird.path
-  name         = "OWNER_PASSWORD"
-  value        = random_password.netbird_owner_password.result
-}
-
-resource "infisical_secret" "netbird_owner_password_hash" {
-  workspace_id = infisical_project.cloudlab.id
-  env_slug     = var.infisical_environment_slug
-  folder_path  = infisical_secret_folder.netbird.path
-  name         = "OWNER_PASSWORD_HASH"
-  value        = random_password.netbird_owner_password.bcrypt_hash
-}
-
 resource "random_password" "authentik_netbird_client_secret" {
   length  = 64
   special = false
