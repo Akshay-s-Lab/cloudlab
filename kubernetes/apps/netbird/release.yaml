@@ -24,6 +24,9 @@ spec:
   values:
     fullnameOverride: netbird
     dashboard:
+      image:
+        repository: netbirdio/dashboard
+        tag: v2.97.0
       config:
         api:
           httpEndpoint: https://netbird.kakatkarakshay.dev
@@ -37,6 +40,9 @@ spec:
     backend:
       split:
         management:
+          image:
+            repository: netbirdio/management
+            tag: 0.83.1
           server:
             dnsDomain: lab.internal
           persistence:
@@ -70,11 +76,17 @@ spec:
               cpu: 25m
               memory: 64Mi
         signal:
+          image:
+            repository: netbirdio/signal
+            tag: 0.83.1
           resources:
             requests:
               cpu: 10m
               memory: 32Mi
         relay:
+          image:
+            repository: netbirdio/relay
+            tag: 0.83.1
           config:
             exposedAddress: rels://netbird.kakatkarakshay.dev:443/relay
             authSecretRef:
