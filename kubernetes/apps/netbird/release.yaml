@@ -26,7 +26,7 @@ spec:
     dashboard:
       image:
         repository: netbirdio/dashboard
-        tag: v2.97.0
+        tag: v2.97.0@sha256:203b2dc90dc20d3fd45729caac7c922deb399586a68202e0a35be099720bac7d
       config:
         api:
           httpEndpoint: https://netbird.kakatkarakshay.dev
@@ -42,7 +42,7 @@ spec:
         management:
           image:
             repository: netbirdio/management
-            tag: 0.83.1
+            tag: 0.83.1@sha256:77c74f342e4d36251ad4b920c2f21a9f13e62c69d8ae51a2ec5060052cd485d8
           server:
             dnsDomain: lab.internal
           persistence:
@@ -78,7 +78,7 @@ spec:
         signal:
           image:
             repository: netbirdio/signal
-            tag: 0.83.1
+            tag: 0.83.1@sha256:9ceb99a656b3b35b573afcce91507db8c39e0f9412a7634be0a620f4e74c5b58
           resources:
             requests:
               cpu: 10m
@@ -86,7 +86,7 @@ spec:
         relay:
           image:
             repository: netbirdio/relay
-            tag: 0.83.1
+            tag: 0.83.1@sha256:7b52c1077c964ea01535c311a5e57d7c1c9b7ff4c974ff42995772e4c3546d1a
           config:
             exposedAddress: rels://netbird.kakatkarakshay.dev:443/relay
             authSecretRef:
