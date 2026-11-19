@@ -301,3 +301,34 @@ resource "infisical_secret" "authentik_netbird_client_secret" {
   name         = "NETBIRD_CLIENT_SECRET"
   value        = random_password.authentik_netbird_client_secret.result
 }
+
+resource "infisical_secret_folder" "github_actions" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = "/platform"
+  name             = "github-actions"
+}
+
+resource "infisical_secret" "github_actions_app_id" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.github_actions.path
+  name         = "APP_ID"
+  value        = var.github_actions_app_id
+}
+
+resource "infisical_secret" "github_actions_installation_id" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.github_actions.path
+  name         = "INSTALLATION_ID"
+  value        = var.github_actions_installation_id
+}
+
+resource "infisical_secret" "github_actions_app_private_key" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.github_actions.path
+  name         = "PRIVATE_KEY"
+  value        = var.github_actions_app_private_key
+}

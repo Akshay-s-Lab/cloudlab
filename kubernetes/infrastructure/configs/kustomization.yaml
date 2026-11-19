@@ -8,3 +8,4 @@ resources:
   - longhorn-route.yaml
   - volume-snapshot-class.yaml
   - traefik-certificates.yaml
+  - actions-runners

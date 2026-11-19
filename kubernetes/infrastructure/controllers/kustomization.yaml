@@ -13,3 +13,4 @@ resources:
   - authentik
   - infisical-kubernetes-auth.yaml
   - infisical-store.yaml
+  - actions-runner-controller

@@ -301,3 +301,21 @@ variable "headlamp_homelab_kubeconfig" {
   type        = string
   sensitive   = true
 }
+
+variable "github_actions_app_id" {
+  description = "App ID of the akshay-s-lab-runners GitHub App used by the cloudlab runner scale set."
+  type        = string
+  default     = "5655924"
+}
+
+variable "github_actions_installation_id" {
+  description = "Installation ID of the akshay-s-lab-runners GitHub App in the Akshay-s-Lab organization."
+  type        = string
+  default     = "179561181"
+}
+
+variable "github_actions_app_private_key" {
+  description = "PEM private key of the akshay-s-lab-runners GitHub App reserved for cloudlab."
+  type        = string
+  sensitive   = true
+}
