@@ -120,6 +120,58 @@ resource "oci_core_security_list" "nlb" {
     }
   }
 
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird relay over QUIC"
+
+    udp_options {
+      min = 443
+      max = 443
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "::/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird relay over QUIC over IPv6"
+
+    udp_options {
+      min = 443
+      max = 443
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird direct peer connections"
+
+    udp_options {
+      min = 51820
+      max = 51829
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "::/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird direct peer connections over IPv6"
+
+    udp_options {
+      min = 51820
+      max = 51829
+    }
+  }
+
   egress_security_rules {
     protocol         = "all"
     destination      = var.tenancy_1_subnet_cidr
@@ -211,6 +263,58 @@ resource "oci_core_security_list" "nlb_tenancy_2" {
     tcp_options {
       min = 443
       max = 443
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird relay over QUIC"
+
+    udp_options {
+      min = 443
+      max = 443
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "::/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird relay over QUIC over IPv6"
+
+    udp_options {
+      min = 443
+      max = 443
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "0.0.0.0/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird direct peer connections"
+
+    udp_options {
+      min = 51820
+      max = 51829
+    }
+  }
+
+  ingress_security_rules {
+    protocol    = "17"
+    source      = "::/0"
+    source_type = "CIDR_BLOCK"
+    stateless   = false
+    description = "NetBird direct peer connections over IPv6"
+
+    udp_options {
+      min = 51820
+      max = 51829
     }
   }
 
