@@ -83,7 +83,6 @@ resource "oci_identity_policy" "ccm_cross_tenancy_acceptor_endorsement" {
     "Endorse dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_2.name} to read instance-family in tenancy Requestor",
     "Endorse dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_2.name} to use virtual-network-family in tenancy Requestor",
     "Endorse dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_2.name} to manage load-balancers in tenancy Requestor",
-    "Endorse dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_2.name} to manage public-ips in tenancy Requestor",
   ]
 }
 
@@ -99,6 +98,5 @@ resource "oci_identity_policy" "ccm_cross_tenancy_requestor_admission" {
     "Admit dynamic-group AcceptorCCM of tenancy Acceptor to read instance-family in compartment id ${var.tenancy_1_compartment_ocid}",
     "Admit dynamic-group AcceptorCCM of tenancy Acceptor to use virtual-network-family in compartment id ${var.tenancy_1_compartment_ocid}",
     "Admit dynamic-group AcceptorCCM of tenancy Acceptor to manage load-balancers in compartment id ${var.tenancy_1_compartment_ocid}",
-    "Admit dynamic-group AcceptorCCM of tenancy Acceptor to manage public-ips in compartment id ${var.tenancy_1_compartment_ocid}",
   ]
 }
