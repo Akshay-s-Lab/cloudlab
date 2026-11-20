@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gp-vpn-broker
+  namespace: gp-vpn
+  labels:
+    app.kubernetes.io/name: gp-vpn-broker
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gp-vpn-broker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gp-vpn-broker
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: broker
+          image: ghcr.io/akshay-s-lab/gp-vpn/broker:main
+          imagePullPolicy: Always
+          env:
+            - name: GATEWAYS
+              value: onprem,fc-prod,fc-stag
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-telegram
+                  key: bot-token
+            - name: TELEGRAM_CHAT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-telegram
+                  key: chat-id
+            - name: BROKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-broker
+                  key: token
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gp-vpn-broker
+  namespace: gp-vpn
+spec:
+  selector:
+    app.kubernetes.io/name: gp-vpn-broker
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

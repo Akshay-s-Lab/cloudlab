@@ -347,3 +347,49 @@ resource "infisical_secret" "kite_relay_key" {
   name         = "RELAY_KEY"
   value        = var.kite_relay_key
 }
+
+resource "infisical_secret_folder" "gp_vpn" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = infisical_secret_folder.apps.path
+  name             = "gp-vpn"
+}
+
+resource "infisical_secret" "gp_vpn_telegram_bot_token" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.gp_vpn.path
+  name         = "TELEGRAM_BOT_TOKEN"
+  value        = var.gp_vpn_telegram_bot_token
+}
+
+resource "infisical_secret" "gp_vpn_telegram_chat_id" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.gp_vpn.path
+  name         = "TELEGRAM_CHAT_ID"
+  value        = var.gp_vpn_telegram_chat_id
+}
+
+resource "random_password" "gp_vpn_broker_token" {
+  length  = 48
+  special = false
+}
+
+resource "infisical_secret" "gp_vpn_broker_token" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.gp_vpn.path
+  name         = "BROKER_TOKEN"
+  value        = random_password.gp_vpn_broker_token.result
+}
+
+resource "infisical_secret" "gp_vpn_netbird_setup_key" {
+  for_each = nonsensitive(toset(keys(var.gp_vpn_netbird_setup_keys)))
+
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.gp_vpn.path
+  name         = "NETBIRD_SETUP_KEY_${upper(replace(each.key, "-", "_"))}"
+  value        = var.gp_vpn_netbird_setup_keys[each.key]
+}

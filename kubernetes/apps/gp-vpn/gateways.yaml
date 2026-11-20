@@ -1,0 +1,302 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gp-onprem
+  namespace: gp-vpn
+  labels:
+    app.kubernetes.io/name: gp-gateway
+    app.kubernetes.io/instance: onprem
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gp-gateway
+      app.kubernetes.io/instance: onprem
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gp-gateway
+        app.kubernetes.io/instance: onprem
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      dnsPolicy: None
+      dnsConfig:
+        nameservers:
+          - 127.0.0.1
+        searches:
+          - gp-vpn.svc.cluster.local
+          - svc.cluster.local
+          - cluster.local
+        options:
+          - name: ndots
+            value: "5"
+      containers:
+        - name: gpclient
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          imagePullPolicy: Always
+          env:
+            - name: GATEWAY_NAME
+              value: onprem
+            - name: GATEWAY_HOST
+              value: onprem.d11system.in
+            - name: GPCLIENT_ARGS
+              value: --as-gateway --hip
+            - name: SPLIT_DNS_DOMAINS
+              value: ""
+            - name: BROKER_URL
+              value: http://gp-vpn-broker.gp-vpn.svc.cluster.local:8080
+            - name: BROKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-broker
+                  key: token
+            - name: UPSTREAM_DNS
+              value: 10.96.0.10
+            - name: LOCAL_CIDRS
+              value: 10.244.0.0/16 10.96.0.0/20
+            - name: LOCAL_HOSTS
+              value: netbird.kakatkarakshay.dev
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: tun
+              mountPath: /dev/net/tun
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+        - name: netbird
+          image: netbirdio/netbird:0.83.1@sha256:3c9d68ae8b730aaed841ff5374e3efad8be550099871a52b1a653d30e5f4faf2
+          env:
+            - name: NB_SETUP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-netbird
+                  key: onprem
+            - name: NB_MANAGEMENT_URL
+              value: https://netbird.kakatkarakshay.dev
+            - name: NB_HOSTNAME
+              value: gp-onprem
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: netbird
+              mountPath: /var/lib/netbird
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+      volumes:
+        - name: tun
+          hostPath:
+            path: /dev/net/tun
+            type: CharDevice
+        - name: netbird
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gp-fc-prod
+  namespace: gp-vpn
+  labels:
+    app.kubernetes.io/name: gp-gateway
+    app.kubernetes.io/instance: fc-prod
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gp-gateway
+      app.kubernetes.io/instance: fc-prod
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gp-gateway
+        app.kubernetes.io/instance: fc-prod
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      dnsPolicy: None
+      dnsConfig:
+        nameservers:
+          - 127.0.0.1
+        searches:
+          - gp-vpn.svc.cluster.local
+          - svc.cluster.local
+          - cluster.local
+        options:
+          - name: ndots
+            value: "5"
+      containers:
+        - name: gpclient
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          imagePullPolicy: Always
+          env:
+            - name: GATEWAY_NAME
+              value: fc-prod
+            - name: GATEWAY_HOST
+              value: fc-prod.d11system.in
+            - name: GPCLIENT_ARGS
+              value: --as-gateway --hip
+            - name: SPLIT_DNS_DOMAINS
+              value: "fancode.local"
+            - name: BROKER_URL
+              value: http://gp-vpn-broker.gp-vpn.svc.cluster.local:8080
+            - name: BROKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-broker
+                  key: token
+            - name: UPSTREAM_DNS
+              value: 10.96.0.10
+            - name: LOCAL_CIDRS
+              value: 10.244.0.0/16 10.96.0.0/20
+            - name: LOCAL_HOSTS
+              value: netbird.kakatkarakshay.dev
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: tun
+              mountPath: /dev/net/tun
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+        - name: netbird
+          image: netbirdio/netbird:0.83.1@sha256:3c9d68ae8b730aaed841ff5374e3efad8be550099871a52b1a653d30e5f4faf2
+          env:
+            - name: NB_SETUP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-netbird
+                  key: fc-prod
+            - name: NB_MANAGEMENT_URL
+              value: https://netbird.kakatkarakshay.dev
+            - name: NB_HOSTNAME
+              value: gp-fc-prod
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: netbird
+              mountPath: /var/lib/netbird
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+      volumes:
+        - name: tun
+          hostPath:
+            path: /dev/net/tun
+            type: CharDevice
+        - name: netbird
+          emptyDir: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gp-fc-stag
+  namespace: gp-vpn
+  labels:
+    app.kubernetes.io/name: gp-gateway
+    app.kubernetes.io/instance: fc-stag
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gp-gateway
+      app.kubernetes.io/instance: fc-stag
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gp-gateway
+        app.kubernetes.io/instance: fc-stag
+    spec:
+      imagePullSecrets:
+        - name: ghcr-pull
+      dnsPolicy: None
+      dnsConfig:
+        nameservers:
+          - 127.0.0.1
+        searches:
+          - gp-vpn.svc.cluster.local
+          - svc.cluster.local
+          - cluster.local
+        options:
+          - name: ndots
+            value: "5"
+      containers:
+        - name: gpclient
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          imagePullPolicy: Always
+          env:
+            - name: GATEWAY_NAME
+              value: fc-stag
+            - name: GATEWAY_HOST
+              value: fc-stag.d11system.in
+            - name: GPCLIENT_ARGS
+              value: --as-gateway --hip
+            - name: SPLIT_DNS_DOMAINS
+              value: "fancode-stag.local"
+            - name: BROKER_URL
+              value: http://gp-vpn-broker.gp-vpn.svc.cluster.local:8080
+            - name: BROKER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-broker
+                  key: token
+            - name: UPSTREAM_DNS
+              value: 10.96.0.10
+            - name: LOCAL_CIDRS
+              value: 10.244.0.0/16 10.96.0.0/20
+            - name: LOCAL_HOSTS
+              value: netbird.kakatkarakshay.dev
+          securityContext:
+            capabilities:
+              add:
+                - NET_ADMIN
+          volumeMounts:
+            - name: tun
+              mountPath: /dev/net/tun
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+        - name: netbird
+          image: netbirdio/netbird:0.83.1@sha256:3c9d68ae8b730aaed841ff5374e3efad8be550099871a52b1a653d30e5f4faf2
+          env:
+            - name: NB_SETUP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: gp-vpn-netbird
+                  key: fc-stag
+            - name: NB_MANAGEMENT_URL
+              value: https://netbird.kakatkarakshay.dev
+            - name: NB_HOSTNAME
+              value: gp-fc-stag
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: netbird
+              mountPath: /var/lib/netbird
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+      volumes:
+        - name: tun
+          hostPath:
+            path: /dev/net/tun
+            type: CharDevice
+        - name: netbird
+          emptyDir: {}

@@ -325,3 +325,20 @@ variable "github_actions_app_private_key" {
   type        = string
   sensitive   = true
 }
+
+variable "gp_vpn_telegram_bot_token" {
+  description = "Telegram bot token the gp-vpn broker uses to send GlobalProtect login prompts."
+  type        = string
+  sensitive   = true
+}
+
+variable "gp_vpn_telegram_chat_id" {
+  description = "Telegram chat ID the gp-vpn broker sends prompts to and accepts commands from."
+  type        = string
+}
+
+variable "gp_vpn_netbird_setup_keys" {
+  description = "NetBird setup keys for the gp-vpn gateway routing peers, keyed by gateway name."
+  type        = map(string)
+  sensitive   = true
+}
