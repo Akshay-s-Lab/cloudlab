@@ -17,6 +17,7 @@ resource "oci_identity_policy" "ccm_tenancy_1" {
     "Allow dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_1.name} to read instance-family in compartment id ${var.tenancy_1_compartment_ocid}",
     "Allow dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_1.name} to use virtual-network-family in compartment id ${var.tenancy_1_compartment_ocid}",
     "Allow dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_1.name} to manage load-balancers in compartment id ${var.tenancy_1_compartment_ocid}",
+    "Allow dynamic-group ${oci_identity_dynamic_group.ccm_tenancy_1.name} to manage public-ips in compartment id ${var.tenancy_1_compartment_ocid}",
   ]
 }
 
