@@ -119,20 +119,6 @@ spec:
             authSecretRef:
               name: netbird-credentials
               key: relay-auth-secret
-            tls:
-              certFile: /etc/netbird/tls/tls.crt
-              keyFile: /etc/netbird/tls/tls.key
-          deployment:
-            annotations:
-              secret.reloader.stakater.com/reload: netbird-kakatkarakshay-dev-tls
-          volumeMounts:
-            - name: tls
-              mountPath: /etc/netbird/tls
-              readOnly: true
-          volumes:
-            - name: tls
-              secret:
-                secretName: netbird-kakatkarakshay-dev-tls
           resources:
             requests:
               cpu: 10m
