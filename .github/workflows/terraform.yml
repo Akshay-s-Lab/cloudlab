@@ -108,7 +108,7 @@ jobs:
         run: terraform plan -input=false -no-color -out=tfplan
 
       - name: Apply
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: terraform apply -input=false -no-color tfplan
 
   cluster:
@@ -181,7 +181,7 @@ jobs:
         run: terraform plan -input=false -no-color -out=tfplan
 
       - name: Apply
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: terraform apply -input=false -no-color tfplan
