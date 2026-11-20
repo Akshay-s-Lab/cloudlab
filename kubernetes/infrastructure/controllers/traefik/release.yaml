@@ -81,7 +81,6 @@ spec:
           - IPv6
       additionalServices:
         scorpion:
-          single: true
           annotations:
             external-dns.kubernetes.io/hostname: gateway.kakatkarakshay.dev
             oci.oraclecloud.com/load-balancer-type: nlb
@@ -120,15 +119,6 @@ spec:
           trustedIPs:
             - 10.244.0.0/16
             - fd00:10:244::/56
-      netbird-quic:
-        port: 8444
-        exposedPort: 443
-        protocol: UDP
-        expose:
-          default: true
-          scorpion: true
-    additionalArguments:
-      - --entryPoints.netbird-quic.udp.timeout=600s
     podDisruptionBudget:
       enabled: true
       maxUnavailable: 25%
