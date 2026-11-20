@@ -94,6 +94,14 @@ spec:
               value: https://netbird.kakatkarakshay.dev
             - name: NB_HOSTNAME
               value: gp-onprem
+            - name: NB_WIREGUARD_PORT
+              value: "51821"
+            - name: NB_EXTERNAL_IP_MAP
+              value: 130.210.100.110
+          ports:
+            - name: wg-onprem
+              containerPort: 51821
+              protocol: UDP
           securityContext:
             privileged: true
           volumeMounts:
@@ -210,6 +218,14 @@ spec:
               value: https://netbird.kakatkarakshay.dev
             - name: NB_HOSTNAME
               value: gp-fc-prod
+            - name: NB_WIREGUARD_PORT
+              value: "51822"
+            - name: NB_EXTERNAL_IP_MAP
+              value: 130.210.100.110
+          ports:
+            - name: wg-fc-prod
+              containerPort: 51822
+              protocol: UDP
           securityContext:
             privileged: true
           volumeMounts:
@@ -326,6 +342,14 @@ spec:
               value: https://netbird.kakatkarakshay.dev
             - name: NB_HOSTNAME
               value: gp-fc-stag
+            - name: NB_WIREGUARD_PORT
+              value: "51823"
+            - name: NB_EXTERNAL_IP_MAP
+              value: 130.210.100.110
+          ports:
+            - name: wg-fc-stag
+              containerPort: 51823
+              protocol: UDP
           securityContext:
             privileged: true
           volumeMounts:

@@ -6,3 +6,4 @@ resources:
   - registry-secret.yaml
   - broker.yaml
   - gateways.yaml
+  - netbird-peers.yaml
