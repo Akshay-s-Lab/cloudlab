@@ -60,8 +60,19 @@ spec:
             dataStoreEncryptionKeyRef:
               name: netbird-credentials
               key: datastore-encryption-key
+            storeConfig:
+              engine: postgres
+              dsnRef:
+                name: netbird-postgresql-app
+                key: uri
             embeddedIdp:
               issuer: https://netbird.kakatkarakshay.dev/oauth2
+              storage:
+                type: postgres
+                config:
+                  dsnRef:
+                    name: netbird-postgresql-app
+                    key: uri
               sessionCookieEncryptionKeyRef:
                 name: netbird-credentials
                 key: idp-session-cookie-encryption-key
@@ -71,6 +82,22 @@ spec:
               dashboardPostLogoutRedirectURIs:
                 - https://netbird.kakatkarakshay.dev/
               localAuthDisabled: true
+          env:
+            NB_ACTIVITY_EVENT_STORE_ENGINE: postgres
+            PGSSLROOTCERT: /etc/netbird/postgresql/ca.crt
+          envFromSecret:
+            NB_ACTIVITY_EVENT_POSTGRES_DSN: netbird-postgresql-app/uri
+          volumeMounts:
+            - name: postgresql-ca
+              mountPath: /etc/netbird/postgresql
+              readOnly: true
+          volumes:
+            - name: postgresql-ca
+              secret:
+                secretName: netbird-postgresql-ca
+                items:
+                  - key: ca.crt
+                    path: ca.crt
           resources:
             requests:
               cpu: 25m
