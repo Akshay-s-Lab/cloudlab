@@ -53,7 +53,7 @@ spec:
                 uri: stun:stun.cloudflare.com:3478
             relay:
               addresses:
-                - rels://netbird.kakatkarakshay.dev:443/relay
+                - rels://netbird.kakatkarakshay.dev:443
             signal:
               proto: https
               uri: netbird.kakatkarakshay.dev:443
@@ -115,7 +115,7 @@ spec:
             repository: netbirdio/relay
             tag: 0.83.1@sha256:7b52c1077c964ea01535c311a5e57d7c1c9b7ff4c974ff42995772e4c3546d1a
           config:
-            exposedAddress: rels://netbird.kakatkarakshay.dev:443/relay
+            exposedAddress: rels://netbird.kakatkarakshay.dev:443
             authSecretRef:
               name: netbird-credentials
               key: relay-auth-secret
