@@ -460,6 +460,18 @@ resource "oci_core_public_ip" "control_plane" {
   }
 }
 
+resource "oci_core_public_ip" "netbird_peers" {
+  provider = oci.tenancy_1
+
+  compartment_id = var.tenancy_1_compartment_ocid
+  display_name   = "cloudlab-netbird-peers"
+  lifetime       = "RESERVED"
+
+  lifecycle {
+    ignore_changes = [private_ip_id]
+  }
+}
+
 resource "oci_network_load_balancer_network_load_balancer" "control_plane" {
   provider = oci.tenancy_1
 
