@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: broker
-          image: ghcr.io/akshay-s-lab/gp-vpn/broker:main
+          image: ghcr.io/akshay-s-lab/gp-vpn/broker:latest
           imagePullPolicy: Always
           env:
             - name: GATEWAYS

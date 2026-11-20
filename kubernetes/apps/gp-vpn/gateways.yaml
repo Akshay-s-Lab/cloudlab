@@ -1,3 +1,16 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gp-onprem-gpclient
+  namespace: gp-vpn
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -20,6 +33,7 @@ spec:
         app.kubernetes.io/name: gp-gateway
         app.kubernetes.io/instance: onprem
     spec:
+      hostname: gp-onprem
       imagePullSecrets:
         - name: ghcr-pull
       dnsPolicy: None
@@ -35,7 +49,7 @@ spec:
             value: "5"
       containers:
         - name: gpclient
-          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:latest
           imagePullPolicy: Always
           env:
             - name: GATEWAY_NAME
@@ -43,7 +57,7 @@ spec:
             - name: GATEWAY_HOST
               value: onprem.d11system.in
             - name: GPCLIENT_ARGS
-              value: --as-gateway --hip
+              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json
             - name: SPLIT_DNS_DOMAINS
               value: ""
             - name: BROKER_URL
@@ -66,6 +80,8 @@ spec:
           volumeMounts:
             - name: tun
               mountPath: /dev/net/tun
+            - name: gpclient
+              mountPath: /var/lib/gpclient
           resources:
             requests:
               cpu: 10m
@@ -98,6 +114,22 @@ spec:
             type: CharDevice
         - name: netbird
           emptyDir: {}
+        - name: gpclient
+          persistentVolumeClaim:
+            claimName: gp-onprem-gpclient
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gp-fc-prod-gpclient
+  namespace: gp-vpn
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -121,6 +153,7 @@ spec:
         app.kubernetes.io/name: gp-gateway
         app.kubernetes.io/instance: fc-prod
     spec:
+      hostname: gp-fc-prod
       imagePullSecrets:
         - name: ghcr-pull
       dnsPolicy: None
@@ -136,7 +169,7 @@ spec:
             value: "5"
       containers:
         - name: gpclient
-          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:latest
           imagePullPolicy: Always
           env:
             - name: GATEWAY_NAME
@@ -144,7 +177,7 @@ spec:
             - name: GATEWAY_HOST
               value: fc-prod.d11system.in
             - name: GPCLIENT_ARGS
-              value: --as-gateway --hip
+              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json
             - name: SPLIT_DNS_DOMAINS
               value: "fancode.local"
             - name: BROKER_URL
@@ -167,6 +200,8 @@ spec:
           volumeMounts:
             - name: tun
               mountPath: /dev/net/tun
+            - name: gpclient
+              mountPath: /var/lib/gpclient
           resources:
             requests:
               cpu: 10m
@@ -199,6 +234,22 @@ spec:
             type: CharDevice
         - name: netbird
           emptyDir: {}
+        - name: gpclient
+          persistentVolumeClaim:
+            claimName: gp-fc-prod-gpclient
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gp-fc-stag-gpclient
+  namespace: gp-vpn
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -222,6 +273,7 @@ spec:
         app.kubernetes.io/name: gp-gateway
         app.kubernetes.io/instance: fc-stag
     spec:
+      hostname: gp-fc-stag
       imagePullSecrets:
         - name: ghcr-pull
       dnsPolicy: None
@@ -237,7 +289,7 @@ spec:
             value: "5"
       containers:
         - name: gpclient
-          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:main
+          image: ghcr.io/akshay-s-lab/gp-vpn/gateway:latest
           imagePullPolicy: Always
           env:
             - name: GATEWAY_NAME
@@ -245,7 +297,7 @@ spec:
             - name: GATEWAY_HOST
               value: fc-stag.d11system.in
             - name: GPCLIENT_ARGS
-              value: --as-gateway --hip
+              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json
             - name: SPLIT_DNS_DOMAINS
               value: "fancode-stag.local"
             - name: BROKER_URL
@@ -268,6 +320,8 @@ spec:
           volumeMounts:
             - name: tun
               mountPath: /dev/net/tun
+            - name: gpclient
+              mountPath: /var/lib/gpclient
           resources:
             requests:
               cpu: 10m
@@ -300,3 +354,6 @@ spec:
             type: CharDevice
         - name: netbird
           emptyDir: {}
+        - name: gpclient
+          persistentVolumeClaim:
+            claimName: gp-fc-stag-gpclient
