@@ -57,7 +57,7 @@ spec:
             - name: GATEWAY_HOST
               value: onprem.d11system.in
             - name: GPCLIENT_ARGS
-              value: --as-gateway --hip --session-cache /var/lib/gpclient/session.json --host-id 1af3a3b3-36f8-5492-85f0-b7e7233d1cd3
+              value: --as-gateway --hip --mtu 1400 --session-cache /var/lib/gpclient/session.json --host-id 1af3a3b3-36f8-5492-85f0-b7e7233d1cd3
             - name: SPLIT_DNS_DOMAINS
               value: ""
             - name: BROKER_URL
@@ -69,10 +69,6 @@ spec:
                   key: token
             - name: UPSTREAM_DNS
               value: 10.96.0.10
-            - name: LOCAL_CIDRS
-              value: 10.244.0.0/16 10.96.0.0/20
-            - name: LOCAL_HOSTS
-              value: netbird.kakatkarakshay.dev
           securityContext:
             capabilities:
               add:
@@ -177,7 +173,7 @@ spec:
             - name: GATEWAY_HOST
               value: fc-prod.d11system.in
             - name: GPCLIENT_ARGS
-              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json --session-cache /var/lib/gpclient/session.json --host-id 9b6eddc4-7b66-575d-acb8-22ee7527901f
+              value: --auto-gateway --hip --mtu 1400 --cookie-cache /var/lib/gpclient/cookie.json --session-cache /var/lib/gpclient/session.json --host-id 9b6eddc4-7b66-575d-acb8-22ee7527901f
             - name: SPLIT_DNS_DOMAINS
               value: "fancode.local"
             - name: BROKER_URL
@@ -189,10 +185,6 @@ spec:
                   key: token
             - name: UPSTREAM_DNS
               value: 10.96.0.10
-            - name: LOCAL_CIDRS
-              value: 10.244.0.0/16 10.96.0.0/20
-            - name: LOCAL_HOSTS
-              value: netbird.kakatkarakshay.dev
           securityContext:
             capabilities:
               add:
@@ -297,7 +289,7 @@ spec:
             - name: GATEWAY_HOST
               value: fc-stag.d11system.in
             - name: GPCLIENT_ARGS
-              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json --session-cache /var/lib/gpclient/session.json --host-id 3621c6c8-e952-5695-b0af-cf43906061e3
+              value: --auto-gateway --hip --mtu 1400 --cookie-cache /var/lib/gpclient/cookie.json --session-cache /var/lib/gpclient/session.json --host-id 3621c6c8-e952-5695-b0af-cf43906061e3
             - name: SPLIT_DNS_DOMAINS
               value: "fancode-stag.local"
             - name: BROKER_URL
@@ -309,10 +301,6 @@ spec:
                   key: token
             - name: UPSTREAM_DNS
               value: 10.96.0.10
-            - name: LOCAL_CIDRS
-              value: 10.244.0.0/16 10.96.0.0/20
-            - name: LOCAL_HOSTS
-              value: netbird.kakatkarakshay.dev
           securityContext:
             capabilities:
               add:
