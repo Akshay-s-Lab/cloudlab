@@ -170,8 +170,3 @@ output "loki_ca_key" {
   value       = tls_private_key.loki_ca.private_key_pem
   sensitive   = true
 }
-
-output "netbird_peers_ip" {
-  description = "Reserved public IP of the load balancer that exposes NetBird peers for direct connections."
-  value       = oci_core_public_ip.netbird_peers.ip_address
-}
