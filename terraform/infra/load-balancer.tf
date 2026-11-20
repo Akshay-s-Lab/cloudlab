@@ -365,6 +365,19 @@ resource "oci_core_subnet" "nlb" {
   security_list_ids          = [oci_core_security_list.nlb.id]
 }
 
+resource "oci_core_subnet" "nlb_ipv6" {
+  provider = oci.tenancy_1
+
+  compartment_id            = var.tenancy_1_compartment_ocid
+  vcn_id                    = module.tenancy_1_vcn.id
+  ipv6cidr_blocks           = [cidrsubnet(module.tenancy_1_vcn.ipv6_cidr_block, 8, 2)]
+  display_name              = "cloudlab-nlb-ipv6"
+  dns_label                 = "nlbipv6"
+  prohibit_internet_ingress = false
+  route_table_id            = oci_core_route_table.nlb.id
+  security_list_ids         = [oci_core_security_list.nlb.id]
+}
+
 resource "oci_core_subnet" "nlb_tenancy_2" {
   provider = oci.tenancy_2
 
