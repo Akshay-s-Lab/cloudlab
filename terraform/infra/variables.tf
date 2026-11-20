@@ -302,6 +302,12 @@ variable "headlamp_homelab_kubeconfig" {
   sensitive   = true
 }
 
+variable "kite_relay_key" {
+  description = "Shared key clients send in X-Relay-Key to use the Kite relay."
+  type        = string
+  sensitive   = true
+}
+
 variable "github_actions_app_id" {
   description = "App ID of the akshay-s-lab-runners GitHub App used by the cloudlab runner scale set."
   type        = string

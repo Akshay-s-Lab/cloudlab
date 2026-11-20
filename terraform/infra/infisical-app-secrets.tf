@@ -332,3 +332,18 @@ resource "infisical_secret" "github_actions_app_private_key" {
   name         = "PRIVATE_KEY"
   value        = var.github_actions_app_private_key
 }
+
+resource "infisical_secret_folder" "kite_relay" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = infisical_secret_folder.apps.path
+  name             = "kite-relay"
+}
+
+resource "infisical_secret" "kite_relay_key" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.kite_relay.path
+  name         = "RELAY_KEY"
+  value        = var.kite_relay_key
+}

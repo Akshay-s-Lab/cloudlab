@@ -126,6 +126,7 @@ jobs:
       TF_VAR_authentik_root_email: ${{ secrets.TF_VAR_AUTHENTIK_ROOT_EMAIL }}
       TF_VAR_tailscale_client_secret: ${{ secrets.TF_VAR_TAILSCALE_CLIENT_SECRET }}
       TF_VAR_headlamp_homelab_kubeconfig: ${{ secrets.TF_VAR_HEADLAMP_HOMELAB_KUBECONFIG }}
+      TF_VAR_kite_relay_key: ${{ secrets.TF_VAR_KITE_RELAY_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       INFISICAL_MACHINE_IDENTITY_ID: ${{ vars.INFISICAL_MACHINE_IDENTITY_ID }}
 

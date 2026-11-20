@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kite-relay
+  namespace: kite-relay
+spec:
+  selector:
+    app: kite-relay
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
