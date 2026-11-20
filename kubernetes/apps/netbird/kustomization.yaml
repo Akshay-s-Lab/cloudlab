@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - external-secret.yaml
+  - database.yaml
   - repository.yaml
   - release.yaml
   - gateway.yaml
