@@ -57,7 +57,7 @@ spec:
             - name: GATEWAY_HOST
               value: onprem.d11system.in
             - name: GPCLIENT_ARGS
-              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json
+              value: --auto-gateway --hip --cookie-cache /var/lib/gpclient/cookie.json -v
             - name: SPLIT_DNS_DOMAINS
               value: ""
             - name: BROKER_URL
