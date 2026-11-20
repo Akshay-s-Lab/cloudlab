@@ -7,7 +7,6 @@ metadata:
     oci.oraclecloud.com/load-balancer-type: nlb
 spec:
   type: LoadBalancer
-  loadBalancerIP: 130.210.100.110
   externalTrafficPolicy: Cluster
   selector:
     app.kubernetes.io/name: gp-gateway
