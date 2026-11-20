@@ -116,6 +116,22 @@ resource "infisical_secret" "oci_tenancy_2_nlb_subnet_id" {
   value        = oci_core_subnet.nlb_tenancy_2.id
 }
 
+resource "infisical_secret" "oci_tenancy_1_nlb_ipv6_subnet_id" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.oci_tenancy_1.path
+  name         = "NLB_IPV6_SUBNET_ID"
+  value        = oci_core_subnet.nlb_ipv6.id
+}
+
+resource "infisical_secret" "oci_tenancy_2_nlb_ipv6_subnet_id" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.oci_tenancy_2.path
+  name         = "NLB_IPV6_SUBNET_ID"
+  value        = oci_core_subnet.nlb_ipv6_tenancy_2.id
+}
+
 
 resource "infisical_secret" "idrive_aws_region" {
   workspace_id = infisical_project.cloudlab.id
