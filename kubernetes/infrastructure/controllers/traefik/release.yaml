@@ -75,21 +75,40 @@ spec:
       spec:
         type: LoadBalancer
         externalTrafficPolicy: Cluster
-        ipFamilyPolicy: RequireDualStack
+        ipFamilyPolicy: SingleStack
         ipFamilies:
           - IPv4
-          - IPv6
       additionalServices:
         scorpion:
+          single: true
           annotations:
             external-dns.kubernetes.io/hostname: gateway.kakatkarakshay.dev
             oci.oraclecloud.com/load-balancer-type: nlb
           spec:
             type: LoadBalancer
             externalTrafficPolicy: Cluster
-            ipFamilyPolicy: RequireDualStack
+            ipFamilyPolicy: SingleStack
             ipFamilies:
               - IPv4
+        triton-v6:
+          annotations:
+            external-dns.kubernetes.io/hostname: gateway.kakatkarakshay.dev
+            oci.oraclecloud.com/load-balancer-type: nlb
+          spec:
+            type: LoadBalancer
+            externalTrafficPolicy: Cluster
+            ipFamilyPolicy: SingleStack
+            ipFamilies:
+              - IPv6
+        scorpion-v6:
+          annotations:
+            external-dns.kubernetes.io/hostname: gateway.kakatkarakshay.dev
+            oci.oraclecloud.com/load-balancer-type: nlb
+          spec:
+            type: LoadBalancer
+            externalTrafficPolicy: Cluster
+            ipFamilyPolicy: SingleStack
+            ipFamilies:
               - IPv6
     ports:
       web:
@@ -97,6 +116,8 @@ spec:
         expose:
           default: true
           scorpion: true
+          triton-v6: true
+          scorpion-v6: true
         http:
           redirections:
             entryPoint:
@@ -112,6 +133,8 @@ spec:
         expose:
           default: true
           scorpion: true
+          triton-v6: true
+          scorpion-v6: true
         transport:
           respondingTimeouts:
             readTimeout: 0s
@@ -119,6 +142,17 @@ spec:
           trustedIPs:
             - 10.244.0.0/16
             - fd00:10:244::/56
+      netbird-quic:
+        port: 8444
+        exposedPort: 443
+        protocol: UDP
+        expose:
+          default: true
+          scorpion: true
+          triton-v6: false
+          scorpion-v6: false
+    additionalArguments:
+      - --entryPoints.netbird-quic.udp.timeout=600s
     podDisruptionBudget:
       enabled: true
       maxUnavailable: 25%

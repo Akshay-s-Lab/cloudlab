@@ -8,3 +8,4 @@ resources:
   - release.yaml
   - gateway.yaml
   - route.yaml
+  - relay-quic.yaml

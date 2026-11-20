@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: netbird-relay-quic
+  namespace: netbird
+spec:
+  selector:
+    app.kubernetes.io/instance: netbird
+    app.kubernetes.io/name: netbird-relay
+  ports:
+    - name: quic
+      protocol: UDP
+      port: 33080
+      targetPort: 33080
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRouteUDP
+metadata:
+  name: netbird-relay-quic
+  namespace: netbird
+spec:
+  entryPoints:
+    - netbird-quic
+  routes:
+    - services:
+        - name: netbird-relay-quic
+          port: 33080
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: BackendTLSPolicy
+metadata:
+  name: netbird-relay
+  namespace: netbird
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: netbird-relay
+      sectionName: http
+  validation:
+    hostname: netbird.kakatkarakshay.dev
+    wellKnownCACertificates: System
