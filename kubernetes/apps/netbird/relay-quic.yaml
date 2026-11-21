@@ -20,7 +20,8 @@ metadata:
   namespace: netbird
 spec:
   entryPoints:
-    - netbird-quic
+    - nbquic
+    - nbquic-scorpion
   routes:
     - services:
         - name: netbird-relay-quic
