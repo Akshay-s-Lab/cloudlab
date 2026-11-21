@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "ExternalSecret secretKey fields name a key in the target Secret, not a secret value"
+targetRules = ["generic-api-key"]
+regexTarget = "line"
+regexes = ['''^\s*-?\s*secretKey:\s*[A-Za-z][A-Za-z0-9_.-]*\s*$''']
