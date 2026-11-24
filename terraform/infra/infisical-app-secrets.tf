@@ -302,6 +302,19 @@ resource "infisical_secret" "authentik_netbird_client_secret" {
   value        = random_password.authentik_netbird_client_secret.result
 }
 
+resource "random_password" "authentik_jellyfin_client_secret" {
+  length  = 64
+  special = false
+}
+
+resource "infisical_secret" "authentik_jellyfin_client_secret" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.authentik.path
+  name         = "JELLYFIN_CLIENT_SECRET"
+  value        = random_password.authentik_jellyfin_client_secret.result
+}
+
 resource "infisical_secret_folder" "github_actions" {
   project_id       = infisical_project.cloudlab.id
   environment_slug = var.infisical_environment_slug

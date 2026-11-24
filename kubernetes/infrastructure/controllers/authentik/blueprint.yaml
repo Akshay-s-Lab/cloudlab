@@ -368,6 +368,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-sonarr
         identifiers:
           slug: fuyu-sonarr
         attrs:
@@ -389,6 +390,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-radarr
         identifiers:
           slug: fuyu-radarr
         attrs:
@@ -410,6 +412,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-prowlarr
         identifiers:
           slug: fuyu-prowlarr
         attrs:
@@ -431,6 +434,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-bazarr
         identifiers:
           slug: fuyu-bazarr
         attrs:
@@ -452,6 +456,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-qbittorrent
         identifiers:
           slug: fuyu-qbittorrent
         attrs:
@@ -473,6 +478,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-sabnzbd
         identifiers:
           slug: fuyu-sabnzbd
         attrs:
@@ -491,11 +497,12 @@ data:
             !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
-          client_type: public
+          client_type: confidential
           client_id: jellyfin
+          client_secret: !Env JELLYFIN_CLIENT_SECRET
           redirect_uris:
             - matching_mode: strict
-              url: https://jellyfin.kakatkarakshay.dev/sso/OID/redirect/authentik
+              url: https://jellyfin.kakatkarakshay.dev/TwoFactorAuth/Oidc/Callback/authentik
               redirect_uri_type: authorization
           grant_types:
             - authorization_code
@@ -514,6 +521,43 @@ data:
           meta_description: Media server
           meta_launch_url: https://jellyfin.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/jellyfin.svg
+
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-sonarr
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-radarr
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-prowlarr
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-bazarr
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-qbittorrent
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-sabnzbd
+          group: !KeyOf admin
+        attrs:
+          order: 0
 
       - model: authentik_outposts.dockerserviceconnection
         id: fuyu-docker
