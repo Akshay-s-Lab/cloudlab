@@ -31,3 +31,53 @@ resource "cloudflare_account_token" "external_dns" {
     },
   ]
 }
+
+locals {
+  fuyu_forward_auth_hosts = [
+    "bazarr.kakatkarakshay.dev",
+    "prowlarr.kakatkarakshay.dev",
+    "qbittorrent.kakatkarakshay.dev",
+    "radarr.kakatkarakshay.dev",
+    "requests.kakatkarakshay.dev",
+    "sabnzbd.kakatkarakshay.dev",
+    "sonarr-anime.kakatkarakshay.dev",
+    "sonarr.kakatkarakshay.dev",
+  ]
+}
+
+resource "cloudflare_ruleset" "cache_settings" {
+  zone_id = var.cloudflare_zone_id
+  name    = "Cache rules"
+  kind    = "zone"
+  phase   = "http_request_cache_settings"
+
+  rules = [
+    {
+      ref         = "jellyfin_images"
+      description = "Cache Jellyfin artwork, whose URLs change with the image tag"
+      expression  = "(http.host eq \"jellyfin.kakatkarakshay.dev\" and lower(http.request.uri.path) contains \"/images/\")"
+      action      = "set_cache_settings"
+      action_parameters = {
+        cache = true
+        edge_ttl = {
+          mode    = "override_origin"
+          default = 2592000
+        }
+        browser_ttl = {
+          mode = "respect_origin"
+        }
+      }
+      enabled = true
+    },
+    {
+      ref         = "fuyu_forward_auth_bypass"
+      description = "Never cache apps behind Authentik forward auth, so cached responses cannot skip the sign-in"
+      expression  = "(http.host in {${join(" ", formatlist("\"%s\"", local.fuyu_forward_auth_hosts))}})"
+      action      = "set_cache_settings"
+      action_parameters = {
+        cache = false
+      }
+      enabled = true
+    },
+  ]
+}
