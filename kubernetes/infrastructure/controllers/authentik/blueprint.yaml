@@ -379,6 +379,28 @@ data:
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr.svg
 
       - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-sonarr-anime
+        identifiers:
+          name: fuyu-sonarr-anime
+        attrs:
+          mode: forward_single
+          external_host: https://sonarr-anime.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-sonarr-anime
+        identifiers:
+          slug: fuyu-sonarr-anime
+        attrs:
+          name: Sonarr Anime
+          provider: !KeyOf fuyu-sonarr-anime
+          meta_description: Anime
+          meta_launch_url: https://sonarr-anime.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sonarr.svg
+
+      - model: authentik_providers_proxy.proxyprovider
         id: fuyu-radarr
         identifiers:
           name: fuyu-radarr
@@ -530,6 +552,12 @@ data:
           order: 0
       - model: authentik_policies.policybinding
         identifiers:
+          target: !KeyOf app-fuyu-sonarr-anime
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
           target: !KeyOf app-fuyu-radarr
           group: !KeyOf admin
         attrs:
@@ -580,6 +608,7 @@ data:
           providers:
             - !KeyOf fuyu-requests
             - !KeyOf fuyu-sonarr
+            - !KeyOf fuyu-sonarr-anime
             - !KeyOf fuyu-radarr
             - !KeyOf fuyu-prowlarr
             - !KeyOf fuyu-bazarr
