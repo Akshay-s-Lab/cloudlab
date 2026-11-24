@@ -113,7 +113,7 @@ spec:
         relay:
           image:
             repository: netbirdio/relay
-            tag: 0.83.1@sha256:7b52c1077c964ea01535c311a5e57d7c1c9b7ff4c974ff42995772e4c3546d1a
+            tag: 0.83.2@sha256:1b27bbadef5ae7632c46c086c91a872dad7a024aaeb2e0ee7a99faeba23c859f
           config:
             exposedAddress: rels://netbird.kakatkarakshay.dev:443
             authSecretRef:
