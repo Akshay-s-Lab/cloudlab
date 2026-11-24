@@ -521,9 +521,11 @@ data:
           name: fuyu
         attrs:
           local: false
-          url: ssh://authentik-docker@81.7.10.19:52424
+          url: https://81.7.10.19:2376
+          tls_verification:
+            !Find [authentik_crypto.certificatekeypair, [name, fuyu-docker-ca]]
           tls_authentication:
-            !Find [authentik_crypto.certificatekeypair, [name, fuyu-docker-ssh]]
+            !Find [authentik_crypto.certificatekeypair, [name, fuyu-docker-client]]
 
       - model: authentik_outposts.outpost
         identifiers:
