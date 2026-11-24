@@ -79,9 +79,9 @@ spec:
       persistence:
         size: 10Gi
       extraArgs:
-        - --retention.resolution-raw=90d
-        - --retention.resolution-5m=180d
-        - --retention.resolution-1h=730d
+        - --retention.resolution-raw=7d
+        - --retention.resolution-5m=30d
+        - --retention.resolution-1h=90d
       resources:
         requests:
           cpu: 50m
