@@ -406,3 +406,28 @@ resource "infisical_secret" "gp_vpn_netbird_setup_key" {
   name         = "NETBIRD_SETUP_KEY_${upper(replace(each.key, "-", "_"))}"
   value        = var.gp_vpn_netbird_setup_keys[each.key]
 }
+
+resource "infisical_secret_folder" "obsidian" {
+  project_id       = infisical_project.cloudlab.id
+  environment_slug = var.infisical_environment_slug
+  folder_path      = infisical_secret_folder.apps.path
+  name             = "obsidian"
+  description      = "CouchDB credentials for Obsidian Self-hosted LiveSync."
+}
+
+resource "random_password" "obsidian" {
+  for_each = toset(["COUCHDB_ADMIN_PASSWORD", "COUCHDB_COOKIE_AUTH_SECRET", "COUCHDB_ERLANG_COOKIE", "LIVESYNC_PASSWORD"])
+
+  length  = 40
+  special = false
+}
+
+resource "infisical_secret" "obsidian" {
+  for_each = random_password.obsidian
+
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.obsidian.path
+  name         = each.key
+  value        = each.value.result
+}

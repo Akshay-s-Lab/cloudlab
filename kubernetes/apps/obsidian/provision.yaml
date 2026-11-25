@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: couchdb-provision
+  namespace: obsidian
+  annotations:
+    kustomize.toolkit.fluxcd.io/force: enabled
+spec:
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 100
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: provision
+          image: curlimages/curl:8.23.0@sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93
+          env:
+            - name: COUCHDB
+              value: http://couchdb-svc-couchdb.obsidian.svc.cluster.local:5984
+            - name: DATABASES
+              value: personal work
+            - name: ADMIN_USER
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb
+                  key: adminUsername
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb
+                  key: adminPassword
+            - name: LIVESYNC_USER
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb
+                  key: livesyncUsername
+            - name: LIVESYNC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: couchdb
+                  key: livesyncPassword
+          command:
+            - sh
+            - -euc
+            - |
+              put() {
+                status=$(curl -s -o /dev/null -w '%{http_code}' -u "$ADMIN_USER:$ADMIN_PASSWORD" -X PUT -H 'Content-Type: application/json' "$COUCHDB/$1" ${2:+-d "$2"})
+                case "$status" in 2??|412) echo "$1: $status" ;; *) echo "$1: $status" >&2; exit 1 ;; esac
+              }
+              until curl -sf -u "$ADMIN_USER:$ADMIN_PASSWORD" "$COUCHDB/_up" >/dev/null; do sleep 5; done
+              for database in _users _replicator $DATABASES; do put "$database"; done
+              user="org.couchdb.user:$LIVESYNC_USER"
+              rev=$(curl -s -u "$ADMIN_USER:$ADMIN_PASSWORD" "$COUCHDB/_users/$user" | sed -n 's/.*"_rev":"\([^"]*\)".*/\1/p')
+              put "_users/$user${rev:+?rev=$rev}" "{\"name\":\"$LIVESYNC_USER\",\"password\":\"$LIVESYNC_PASSWORD\",\"roles\":[],\"type\":\"user\"}"
+              for database in $DATABASES; do
+                put "$database/_security" "{\"admins\":{\"names\":[],\"roles\":[]},\"members\":{\"names\":[\"$LIVESYNC_USER\"],\"roles\":[]}}"
+              done
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
