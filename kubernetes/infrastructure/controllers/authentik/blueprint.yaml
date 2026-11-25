@@ -532,6 +532,120 @@ data:
           meta_launch_url: https://sabnzbd.kakatkarakshay.dev/
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sabnzbd.svg
 
+      - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-biscuit
+        identifiers:
+          name: fuyu-biscuit
+        attrs:
+          mode: forward_single
+          external_host: https://biscuit.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-biscuit
+        identifiers:
+          slug: fuyu-biscuit
+        attrs:
+          name: Biscuit
+          provider: !KeyOf fuyu-biscuit
+          meta_description: Personal Hermes agent
+          meta_launch_url: https://biscuit.kakatkarakshay.dev/
+          meta_icon: https://cdn.discordapp.com/app-icons/1465715753109028945/dc74e15830523c7c73171b52c988c5e2.png
+
+      - model: authentik_providers_oauth2.oauth2provider
+        id: hermes-biscuit
+        identifiers:
+          name: hermes-biscuit
+        attrs:
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          client_type: public
+          client_id: hermes-biscuit
+          redirect_uris:
+            - matching_mode: strict
+              url: https://biscuit.kakatkarakshay.dev/auth/callback
+              redirect_uri_type: authorization
+          grant_types:
+            - authorization_code
+            - refresh_token
+          property_mappings:
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-offline_access]]
+          signing_key:
+            !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      - model: authentik_core.application
+        id: app-hermes-biscuit
+        identifiers:
+          slug: hermes-biscuit
+        attrs:
+          name: Biscuit sign-in
+          provider: !KeyOf hermes-biscuit
+          meta_description: Hermes sign-in for Biscuit
+          meta_launch_url: blank://blank
+
+      - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-rusk
+        identifiers:
+          name: fuyu-rusk
+        attrs:
+          mode: forward_single
+          external_host: https://rusk.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-rusk
+        identifiers:
+          slug: fuyu-rusk
+        attrs:
+          name: Rusk
+          provider: !KeyOf fuyu-rusk
+          meta_description: Work Hermes agent
+          meta_launch_url: https://rusk.kakatkarakshay.dev/
+          meta_icon: https://cdn.discordapp.com/avatars/1575057031751274567/c3ea6b70be74a96a9e08a0b05ba197ea.png
+
+      - model: authentik_providers_oauth2.oauth2provider
+        id: hermes-rusk
+        identifiers:
+          name: hermes-rusk
+        attrs:
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+          client_type: public
+          client_id: hermes-rusk
+          redirect_uris:
+            - matching_mode: strict
+              url: https://rusk.kakatkarakshay.dev/auth/callback
+              redirect_uri_type: authorization
+          grant_types:
+            - authorization_code
+            - refresh_token
+          property_mappings:
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-offline_access]]
+          signing_key:
+            !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      - model: authentik_core.application
+        id: app-hermes-rusk
+        identifiers:
+          slug: hermes-rusk
+        attrs:
+          name: Rusk sign-in
+          provider: !KeyOf hermes-rusk
+          meta_description: Hermes sign-in for Rusk
+          meta_launch_url: blank://blank
+
       - model: authentik_providers_oauth2.oauth2provider
         id: jellyfin
         identifiers:
@@ -615,6 +729,31 @@ data:
         attrs:
           order: 0
 
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-biscuit
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-hermes-biscuit
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-rusk
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-hermes-rusk
+          group: !KeyOf admin
+        attrs:
+          order: 0
+
       - model: authentik_outposts.dockerserviceconnection
         id: fuyu-docker
         identifiers:
@@ -643,6 +782,8 @@ data:
             - !KeyOf fuyu-bazarr
             - !KeyOf fuyu-qbittorrent
             - !KeyOf fuyu-sabnzbd
+            - !KeyOf fuyu-biscuit
+            - !KeyOf fuyu-rusk
           config:
             authentik_host: https://auth.kakatkarakshay.dev
             authentik_host_browser: https://auth.kakatkarakshay.dev
