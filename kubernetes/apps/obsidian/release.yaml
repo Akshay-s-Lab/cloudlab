@@ -1,0 +1,63 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: couchdb
+  namespace: flux-system
+spec:
+  interval: 30m
+  releaseName: couchdb
+  targetNamespace: obsidian
+  chart:
+    spec:
+      chart: couchdb
+      version: 4.6.3
+      interval: 24h
+      sourceRef:
+        kind: HelmRepository
+        name: couchdb
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    clusterSize: 1
+    createAdminSecret: false
+    extraSecretName: couchdb
+    image:
+      repository: couchdb
+      tag: 3.5.1@sha256:ccea1e8035bf7afd68336e24056a1ca9c1c46d7abe42da686322c0ac7218e5c2
+    initImage:
+      repository: busybox
+      tag: 1.37.0@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+      pullPolicy: IfNotPresent
+    persistentVolume:
+      enabled: true
+      storageClass: longhorn
+      size: 10Gi
+    couchdbConfig:
+      couchdb:
+        uuid: a0966691529a4ae686b4a26f555264fd
+        single_node: true
+        max_document_size: 50000000
+      chttpd:
+        bind_address: any
+        require_valid_user: true
+        max_http_request_size: 4294967296
+        enable_cors: true
+      chttpd_auth:
+        require_valid_user: true
+        authentication_redirect: /_utils/session.html
+      httpd:
+        WWW-Authenticate: Basic realm="couchdb"
+        enable_cors: true
+      cors:
+        credentials: true
+        origins: app://obsidian.md,capacitor://localhost,http://localhost
+    resources:
+      requests:
+        cpu: 25m
+        memory: 128Mi
+      limits:
+        memory: 512Mi
