@@ -170,3 +170,8 @@ output "loki_ca_key" {
   value       = tls_private_key.loki_ca.private_key_pem
   sensitive   = true
 }
+
+output "infisical_project_id" {
+  description = "ID of the CloudLab Infisical project."
+  value       = infisical_project.cloudlab.id
+}
