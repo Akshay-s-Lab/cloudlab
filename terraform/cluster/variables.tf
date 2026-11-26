@@ -52,3 +52,9 @@ variable "infisical_auth_method" {
     error_message = "infisical_auth_method must be either oidc or universal."
   }
 }
+
+variable "private_repository" {
+  description = "Name of the private GitHub repository Flux syncs alongside CloudLab."
+  type        = string
+  default     = "cloudlab-pvt"
+}

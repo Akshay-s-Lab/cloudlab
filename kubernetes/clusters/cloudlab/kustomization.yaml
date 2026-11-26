@@ -10,3 +10,4 @@ resources:
   - infrastructure-configs.yaml
   - observability.yaml
   - apps.yaml
+  - private.yaml
