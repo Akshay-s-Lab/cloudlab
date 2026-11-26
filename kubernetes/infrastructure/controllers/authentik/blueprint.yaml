@@ -81,6 +81,7 @@ data:
 
       - model: authentik_providers_oauth2.oauth2provider
         id: kubernetes
+        state: absent
         identifiers:
           name: kubernetes
         attrs:
@@ -109,6 +110,7 @@ data:
           signing_key:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       - model: authentik_core.application
+        state: absent
         identifiers:
           slug: kubernetes
         attrs:
