@@ -94,23 +94,6 @@ data "talos_machine_configuration" "control_plane" {
     }),
     yamlencode({
       apiVersion = "v1alpha1"
-      kind       = "KubeAuthenticationConfig"
-      configuration = {
-        jwt = [{
-          issuer = {
-            url                 = "https://auth.kakatkarakshay.dev/application/o/kubernetes/"
-            audiences           = ["kubernetes"]
-            audienceMatchPolicy = "MatchAny"
-          }
-          claimMappings = {
-            username = { claim = "preferred_username", prefix = "authentik:" }
-            groups   = { claim = "groups", prefix = "authentik:" }
-          }
-        }]
-      }
-    }),
-    yamlencode({
-      apiVersion = "v1alpha1"
       kind       = "KubeControllerManagerConfig"
       extraArgs  = { bind-address = "0.0.0.0" }
     }),
