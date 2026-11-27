@@ -105,7 +105,7 @@ spec:
         signal:
           image:
             repository: netbirdio/signal
-            tag: 0.83.2@sha256:075086a1b38cca814ec0699ec9aa509b6a0f078453f19ebac52934593fd5d6de
+            tag: 0.84.0@sha256:b26fb37e177118bf4910feed7f48f15c0c7b5bed81e35eb4b01d585caf21ac4f
           resources:
             requests:
               cpu: 10m
