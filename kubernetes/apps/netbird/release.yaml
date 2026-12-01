@@ -10,7 +10,7 @@ spec:
   chart:
     spec:
       chart: netbird
-      version: 2.0.0-rc.1
+      version: 2.0.0-rc.2
       interval: 24h
       sourceRef:
         kind: HelmRepository
