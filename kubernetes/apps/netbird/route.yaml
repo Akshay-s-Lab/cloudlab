@@ -18,6 +18,10 @@ spec:
         - path:
             type: PathPrefix
             value: /oauth2
+      backendRefs:
+        - name: netbird-management-http
+          port: 80
+    - matches:
         - path:
             type: PathPrefix
             value: /management.ManagementService/
@@ -25,14 +29,14 @@ spec:
             type: PathPrefix
             value: /management.ProxyService/
       backendRefs:
-        - name: netbird-management
+        - name: netbird-management-grpc
           port: 80
     - matches:
         - path:
             type: PathPrefix
             value: /signalexchange.SignalExchange/
       backendRefs:
-        - name: netbird-signal
+        - name: netbird-signal-grpc
           port: 80
     - matches:
         - path:
