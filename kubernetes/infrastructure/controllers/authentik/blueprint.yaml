@@ -527,6 +527,16 @@ data:
         state: absent
         identifiers:
           name: fuyu-romm
+      - model: authentik_providers_oauth2.scopemapping
+        id: romm-email
+        identifiers:
+          name: romm-email
+        attrs:
+          scope_name: email
+          description: Email address, verified
+          expression: |
+            # Every account is created by an admin and signs in through Google, which verifies the address.
+            return {"email": request.user.email, "email_verified": True}
       - model: authentik_providers_oauth2.oauth2provider
         id: romm
         identifiers:
@@ -547,7 +557,7 @@ data:
             - authorization_code
           property_mappings:
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
-            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+            - !KeyOf romm-email
             - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
           signing_key:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
