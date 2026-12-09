@@ -70,6 +70,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-headlamp
         identifiers:
           slug: headlamp
         attrs:
@@ -144,6 +145,7 @@ data:
           signing_key:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       - model: authentik_core.application
+        id: app-home-assistant
         identifiers:
           slug: home-assistant
         attrs:
@@ -181,6 +183,7 @@ data:
           signing_key:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       - model: authentik_core.application
+        id: app-netbird
         identifiers:
           slug: netbird
         attrs:
@@ -202,6 +205,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-longhorn
         identifiers:
           slug: longhorn
         attrs:
@@ -223,6 +227,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-codex
         identifiers:
           slug: codex
         attrs:
@@ -244,6 +249,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-traefik
         identifiers:
           slug: traefik
         attrs:
@@ -265,6 +271,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-node-red
         identifiers:
           slug: node-red
         attrs:
@@ -286,6 +293,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-bluebubbles
         identifiers:
           slug: bluebubbles
         attrs:
@@ -307,6 +315,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-longhorn-homelab
         identifiers:
           slug: longhorn-homelab
         attrs:
@@ -328,6 +337,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-traefik-homelab
         identifiers:
           slug: traefik-homelab
         attrs:
@@ -349,6 +359,7 @@ data:
           invalidation_flow:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
+        id: app-fuyu-requests
         identifiers:
           slug: fuyu-requests
         attrs:
@@ -739,6 +750,7 @@ data:
           signing_key:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       - model: authentik_core.application
+        id: app-jellyfin
         identifiers:
           slug: jellyfin
         attrs:
@@ -836,6 +848,78 @@ data:
       - model: authentik_policies.policybinding
         identifiers:
           target: !KeyOf app-hermes-rusk
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-headlamp
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-home-assistant
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-netbird
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-longhorn
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-codex
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-traefik
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-node-red
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-bluebubbles
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-longhorn-homelab
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-traefik-homelab
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-requests
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-jellyfin
           group: !KeyOf admin
         attrs:
           order: 0
