@@ -53,8 +53,8 @@ spec:
               value: "false"
           resources:
             requests:
-              cpu: 50m
-              memory: 64Mi
+              cpu: 5m
+              memory: 48Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

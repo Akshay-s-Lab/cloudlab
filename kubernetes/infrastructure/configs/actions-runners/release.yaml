@@ -33,6 +33,14 @@ spec:
     maxRunners: 3
     containerMode:
       type: dind
+    listenerTemplate:
+      spec:
+        containers:
+          - name: listener
+            resources:
+              requests:
+                cpu: 5m
+                memory: 16Mi
     controllerServiceAccount:
       namespace: arc-systems
       name: arc-gha-rs-controller

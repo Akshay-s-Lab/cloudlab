@@ -91,21 +91,31 @@ data "talos_machine_configuration" "control_plane" {
       apiVersion    = "v1alpha1"
       kind          = "KubeAPIServerConfig"
       certExtraSANs = local.cluster_api_addresses
+      env           = { GOMEMLIMIT = "1GiB" }
+      resources     = { requests = { cpu = "100m", memory = "1Gi" } }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
       kind       = "KubeControllerManagerConfig"
-      extraArgs  = { bind-address = "0.0.0.0" }
+      extraArgs  = { bind-address = "0.0.0.0", terminated-pod-gc-threshold = "1" }
+      resources  = { requests = { cpu = "10m", memory = "96Mi" } }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
       kind       = "KubeSchedulerConfig"
       extraArgs  = { bind-address = "0.0.0.0" }
+      resources  = { requests = { cpu = "5m", memory = "64Mi" } }
     }),
     yamlencode({
       apiVersion = "v1alpha1"
       kind       = "KubeProxyConfig"
       config     = { metricsBindAddress = "0.0.0.0:10249" }
+      resources  = { requests = { cpu = "5m", memory = "48Mi" } }
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "KubeFlannelCNIConfig"
+      resources  = { requests = { cpu = "5m", memory = "32Mi" } }
     }),
     yamlencode({
       apiVersion = "v1alpha1"

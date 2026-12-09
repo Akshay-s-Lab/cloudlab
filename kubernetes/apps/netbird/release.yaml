@@ -35,7 +35,7 @@ spec:
           authority: https://netbird.kakatkarakshay.dev/oauth2
       resources:
         requests:
-          cpu: 10m
+          cpu: 5m
           memory: 32Mi
     backend:
       split:
@@ -100,15 +100,15 @@ spec:
                     path: ca.crt
           resources:
             requests:
-              cpu: 25m
-              memory: 64Mi
+              cpu: 5m
+              memory: 80Mi
         signal:
           image:
             repository: netbirdio/signal
             tag: 0.85.0@sha256:029150496719ba634f58970b8c98f03481900c7548c020a29b7fb3c0b4aa03a1
           resources:
             requests:
-              cpu: 10m
+              cpu: 5m
               memory: 32Mi
         relay:
           image:
@@ -135,5 +135,5 @@ spec:
                 secretName: netbird-kakatkarakshay-dev-tls
           resources:
             requests:
-              cpu: 10m
+              cpu: 5m
               memory: 32Mi

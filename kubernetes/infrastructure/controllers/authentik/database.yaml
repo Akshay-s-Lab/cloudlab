@@ -4,7 +4,8 @@ metadata:
   name: authentik-postgresql
   namespace: authentik
 spec:
-  instances: 1
+  instances: 2
+  primaryUpdateMethod: switchover
   imageName: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:d8fa1853a8fa8f124d1396b410ab1f94ba5d143dc631ce8b017e32122225e4b3
   bootstrap:
     initdb:
@@ -23,5 +24,5 @@ spec:
     topologyKey: kubernetes.io/hostname
   resources:
     requests:
-      cpu: 50m
-      memory: 512Mi
+      cpu: 95m
+      memory: 352Mi

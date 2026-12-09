@@ -40,5 +40,30 @@ spec:
     collectors:
       alloy-logs:
         presets: [filesystem-log-reader, daemonset]
+        alloy:
+          resources:
+            requests:
+              cpu: 15m
+              memory: 224Mi
+        configReloader:
+          resources:
+            requests:
+              cpu: 5m
+              memory: 32Mi
       alloy-singleton:
         presets: [singleton]
+        alloy:
+          resources:
+            requests:
+              cpu: 5m
+              memory: 112Mi
+        configReloader:
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+    alloy-operator:
+      resources:
+        requests:
+          cpu: 20m
+          memory: 80Mi

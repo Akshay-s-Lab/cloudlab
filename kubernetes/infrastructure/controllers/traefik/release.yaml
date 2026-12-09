@@ -170,8 +170,8 @@ spec:
       maxUnavailable: 25%
     resources:
       requests:
-        cpu: 25m
-        memory: 64Mi
+        cpu: 10m
+        memory: 128Mi
     extraObjects:
       - apiVersion: traefik.io/v1alpha1
         kind: Middleware

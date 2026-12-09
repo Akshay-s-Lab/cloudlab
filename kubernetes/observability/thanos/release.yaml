@@ -38,8 +38,8 @@ spec:
         - prometheus_replica
       resources:
         requests:
-          cpu: 50m
-          memory: 128Mi
+          cpu: 5m
+          memory: 80Mi
         limits:
           memory: 512Mi
     receive:
@@ -52,16 +52,16 @@ spec:
           size: 10Gi
         resources:
           requests:
-            cpu: 50m
-            memory: 256Mi
+            cpu: 75m
+            memory: 864Mi
           limits:
-            memory: 1Gi
+            memory: 1280Mi
       router:
         replicas: 1
         resources:
           requests:
-            cpu: 25m
-            memory: 128Mi
+            cpu: 40m
+            memory: 64Mi
           limits:
             memory: 512Mi
     storeGateway:
@@ -70,8 +70,8 @@ spec:
         size: 10Gi
       resources:
         requests:
-          cpu: 50m
-          memory: 256Mi
+          cpu: 5m
+          memory: 64Mi
         limits:
           memory: 1Gi
     compact:
@@ -84,7 +84,7 @@ spec:
         - --retention.resolution-1h=90d
       resources:
         requests:
-          cpu: 50m
-          memory: 256Mi
+          cpu: 10m
+          memory: 48Mi
         limits:
-          memory: 1Gi
+          memory: 1280Mi

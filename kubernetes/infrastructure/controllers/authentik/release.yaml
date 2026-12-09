@@ -39,6 +39,8 @@ spec:
               key: password
     authentik:
       log_level: info
+      web:
+        workers: 1
       postgresql:
         host: authentik-postgresql-rw
         name: authentik
@@ -59,13 +61,13 @@ spec:
               namespace: authentik
       resources:
         requests:
-          cpu: 100m
-          memory: 512Mi
+          cpu: 60m
+          memory: 768Mi
     worker:
       replicas: 1
       resources:
         requests:
-          cpu: 100m
-          memory: 512Mi
+          cpu: 95m
+          memory: 384Mi
     postgresql:
       enabled: false

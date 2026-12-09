@@ -25,12 +25,12 @@ patches:
                 whenUnsatisfiable: DoNotSchedule
   - target:
       kind: Deployment
-      name: (helm-controller|image-automation-controller|image-reflector-controller|notification-controller|source-controller)
+      name: helm-controller
     patch: |
       apiVersion: apps/v1
       kind: Deployment
       metadata:
-        name: controller
+        name: helm-controller
       spec:
         template:
           spec:
@@ -38,7 +38,76 @@ patches:
               - name: manager
                 resources:
                   requests:
-                    cpu: 25m
+                    cpu: 5m
+                    memory: 112Mi
+  - target:
+      kind: Deployment
+      name: image-automation-controller
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: image-automation-controller
+      spec:
+        template:
+          spec:
+            containers:
+              - name: manager
+                resources:
+                  requests:
+                    cpu: 5m
+                    memory: 48Mi
+  - target:
+      kind: Deployment
+      name: image-reflector-controller
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: image-reflector-controller
+      spec:
+        template:
+          spec:
+            containers:
+              - name: manager
+                resources:
+                  requests:
+                    cpu: 5m
+                    memory: 32Mi
+  - target:
+      kind: Deployment
+      name: notification-controller
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: notification-controller
+      spec:
+        template:
+          spec:
+            containers:
+              - name: manager
+                resources:
+                  requests:
+                    cpu: 5m
+                    memory: 48Mi
+  - target:
+      kind: Deployment
+      name: source-controller
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: source-controller
+      spec:
+        template:
+          spec:
+            containers:
+              - name: manager
+                resources:
+                  requests:
+                    cpu: 5m
+                    memory: 96Mi
   - target:
       kind: Deployment
       name: kustomize-controller
@@ -62,4 +131,5 @@ patches:
               - name: manager
                 resources:
                   requests:
+                    cpu: 10m
                     memory: 128Mi

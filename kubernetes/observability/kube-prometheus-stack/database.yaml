@@ -4,7 +4,8 @@ metadata:
   name: grafana-postgresql
   namespace: observability
 spec:
-  instances: 1
+  instances: 2
+  primaryUpdateMethod: switchover
   imageName: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:d8fa1853a8fa8f124d1396b410ab1f94ba5d143dc631ce8b017e32122225e4b3
   bootstrap:
     initdb:
@@ -13,7 +14,11 @@ spec:
   storage:
     size: 2Gi
     storageClass: longhorn
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
   resources:
     requests:
-      cpu: 25m
-      memory: 128Mi
+      cpu: 20m
+      memory: 160Mi

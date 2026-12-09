@@ -40,5 +40,5 @@ spec:
       clusterRoleName: cluster-admin
     resources:
       requests:
-        cpu: 25m
-        memory: 64Mi
+        cpu: 5m
+        memory: 32Mi

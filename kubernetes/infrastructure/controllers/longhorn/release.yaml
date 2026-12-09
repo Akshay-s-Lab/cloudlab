@@ -35,10 +35,22 @@ spec:
       createDefaultDiskLabeledNodes: true
       defaultDataPath: /var/mnt/longhorn
       defaultReplicaCount: 3
+      guaranteedInstanceManagerCPU: '{"v1":"3","v2":"3"}'
       replicaAutoBalance: best-effort
       restoreConcurrentLimit: 2
       storageMinimalAvailablePercentage: 0
       storageOverProvisioningPercentage: 100
       storageReservedPercentageForDefaultDisk: 0
+      systemManagedCSIComponentsResourceLimits: '{"csi-attacher":{"requests":{"cpu":"5m","memory":"48Mi"}},"csi-provisioner":{"requests":{"cpu":"5m","memory":"32Mi"}},"csi-resizer":{"requests":{"cpu":"5m","memory":"32Mi"}},"csi-snapshotter":{"requests":{"cpu":"5m","memory":"32Mi"}},"longhorn-csi-plugin":{"requests":{"cpu":"5m","memory":"48Mi"}},"node-driver-registrar":{"requests":{"cpu":"5m","memory":"16Mi"}},"longhorn-liveness-probe":{"requests":{"cpu":"5m","memory":"32Mi"}}}'
     persistence:
       createStorageClass: false
+    longhornManager:
+      resources:
+        requests:
+          cpu: 20m
+          memory: 192Mi
+    longhornGlobalManager:
+      resources:
+        requests:
+          cpu: 5m
+          memory: 48Mi

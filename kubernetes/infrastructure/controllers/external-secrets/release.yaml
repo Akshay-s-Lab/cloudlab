@@ -26,13 +26,13 @@ spec:
     installCRDs: true
     resources:
       requests:
-        cpu: 25m
-        memory: 64Mi
+        cpu: 5m
+        memory: 96Mi
     webhook:
       resources:
         requests:
-          cpu: 10m
-          memory: 64Mi
+          cpu: 5m
+          memory: 48Mi
     certController:
       affinity:
         nodeAffinity:
@@ -44,5 +44,5 @@ spec:
               weight: 100
       resources:
         requests:
-          cpu: 10m
+          cpu: 5m
           memory: 256Mi

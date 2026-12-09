@@ -51,10 +51,15 @@ spec:
         size: 2Gi
       resources:
         requests:
-          cpu: 100m
-          memory: 256Mi
+          cpu: 10m
+          memory: 224Mi
         limits:
           memory: 1Gi
+    sidecar:
+      resources:
+        requests:
+          cpu: 5m
+          memory: 96Mi
     read:
       replicas: 0
     write:
