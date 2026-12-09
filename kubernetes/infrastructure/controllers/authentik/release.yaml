@@ -46,6 +46,7 @@ spec:
     blueprints:
       configMaps:
         - authentik-blueprints
+        - authentik-blueprints-private
     server:
       replicas: 2
       route:
