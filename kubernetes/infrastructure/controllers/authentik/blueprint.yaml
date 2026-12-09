@@ -433,7 +433,7 @@ data:
           provider: !KeyOf fuyu-cleanuparr
           meta_description: Download queue cleanup
           meta_launch_url: https://cleanuparr.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/cleanuparr.svg
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/cleanuparr.png
 
       - model: authentik_providers_proxy.proxyprovider
         id: fuyu-radarr
