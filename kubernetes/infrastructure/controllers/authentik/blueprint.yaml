@@ -491,6 +491,50 @@ data:
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/bazarr.svg
 
       - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-romarr
+        identifiers:
+          name: fuyu-romarr
+        attrs:
+          mode: forward_single
+          external_host: https://romarr.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-romarr
+        identifiers:
+          slug: fuyu-romarr
+        attrs:
+          name: ROMarr
+          provider: !KeyOf fuyu-romarr
+          meta_description: Games
+          meta_launch_url: https://romarr.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/romarr.svg
+
+      - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-romm
+        identifiers:
+          name: fuyu-romm
+        attrs:
+          mode: forward_single
+          external_host: https://romm.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-romm
+        identifiers:
+          slug: fuyu-romm
+        attrs:
+          name: RomM
+          provider: !KeyOf fuyu-romm
+          meta_description: Game library
+          meta_launch_url: https://romm.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/romm.svg
+
+      - model: authentik_providers_proxy.proxyprovider
         id: fuyu-qbittorrent
         identifiers:
           name: fuyu-qbittorrent
@@ -742,6 +786,18 @@ data:
           order: 0
       - model: authentik_policies.policybinding
         identifiers:
+          target: !KeyOf app-fuyu-romarr
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-romm
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
           target: !KeyOf app-fuyu-qbittorrent
           group: !KeyOf admin
         attrs:
@@ -810,6 +866,8 @@ data:
             - !KeyOf fuyu-radarr
             - !KeyOf fuyu-prowlarr
             - !KeyOf fuyu-bazarr
+            - !KeyOf fuyu-romarr
+            - !KeyOf fuyu-romm
             - !KeyOf fuyu-qbittorrent
             - !KeyOf fuyu-sabnzbd
             - !KeyOf fuyu-biscuit
