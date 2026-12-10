@@ -159,6 +159,7 @@ data:
 
       - model: authentik_providers_oauth2.oauth2provider
         id: netbird
+        state: absent
         identifiers:
           name: netbird
         attrs:
@@ -168,7 +169,6 @@ data:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
           client_type: confidential
           client_id: netbird
-          client_secret: !Env NETBIRD_CLIENT_SECRET
           redirect_uris:
             - matching_mode: strict
               url: https://netbird.kakatkarakshay.dev/oauth2/callback
@@ -186,6 +186,7 @@ data:
             !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       - model: authentik_core.application
         id: app-netbird
+        state: absent
         identifiers:
           slug: netbird
         attrs:
@@ -894,6 +895,7 @@ data:
         attrs:
           order: 0
       - model: authentik_policies.policybinding
+        state: absent
         identifiers:
           target: !KeyOf app-netbird
           group: !KeyOf admin

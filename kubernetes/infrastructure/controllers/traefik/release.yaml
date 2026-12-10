@@ -142,29 +142,6 @@ spec:
           trustedIPs:
             - 10.244.0.0/16
             - fd00:10:244::/56
-      nbquic:
-        port: 8444
-        exposedPort: 443
-        protocol: UDP
-        nodePort: 30516
-        expose:
-          default: true
-          scorpion: false
-          triton-v6: false
-          scorpion-v6: false
-      nbquic-scorpion:
-        port: 8445
-        exposedPort: 443
-        protocol: UDP
-        nodePort: 31602
-        expose:
-          default: false
-          scorpion: true
-          triton-v6: false
-          scorpion-v6: false
-    additionalArguments:
-      - --entryPoints.nbquic.udp.timeout=600s
-      - --entryPoints.nbquic-scorpion.udp.timeout=600s
     podDisruptionBudget:
       enabled: true
       maxUnavailable: 25%
