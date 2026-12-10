@@ -60,6 +60,7 @@ data:
 
       - model: authentik_providers_proxy.proxyprovider
         id: headlamp
+        state: absent
         identifiers:
           name: headlamp
         attrs:
@@ -71,6 +72,7 @@ data:
             !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
       - model: authentik_core.application
         id: app-headlamp
+        state: absent
         identifiers:
           slug: headlamp
         attrs:
@@ -879,6 +881,7 @@ data:
         attrs:
           order: 0
       - model: authentik_policies.policybinding
+        state: absent
         identifiers:
           target: !KeyOf app-headlamp
           group: !KeyOf admin
@@ -1014,7 +1017,6 @@ data:
           managed: goauthentik.io/outposts/embedded
         attrs:
           providers:
-            - !KeyOf headlamp
             - !KeyOf longhorn
             - !KeyOf codex
             - !KeyOf traefik
