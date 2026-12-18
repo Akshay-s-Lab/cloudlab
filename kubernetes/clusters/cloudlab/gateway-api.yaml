@@ -6,8 +6,8 @@ metadata:
 spec:
   interval: 24h
   ref:
-    tag: v1.7.0
-    commit: e26d183dbbc1bb782b78addbd26faba03955c152
+    tag: v1.7.1
+    commit: 1f723f2ee5474d6d375cecabe132415ed3ad0bef
   url: https://github.com/kubernetes-sigs/gateway-api.git
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
