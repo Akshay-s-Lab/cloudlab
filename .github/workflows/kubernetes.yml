@@ -1,0 +1,50 @@
+name: Kubernetes
+
+on:
+  pull_request:
+    paths:
+      - "kubernetes/**"
+      - ".github/workflows/kubernetes.yml"
+      - "mise.toml"
+  push:
+    branches: [main]
+    paths:
+      - "kubernetes/**"
+      - ".github/workflows/kubernetes.yml"
+      - "mise.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate
+    runs-on: lab
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up tools
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          cache: false
+
+      - name: Build every kustomization
+        run: |
+          set -euo pipefail
+          find kubernetes -name kustomization.yaml -exec dirname {} \; | sort | while IFS= read -r dir; do
+            echo "::group::$dir"
+            kustomize build "$dir" > "$RUNNER_TEMP/$(echo "$dir" | tr / _).yaml"
+            echo "::endgroup::"
+          done
+
+      - name: Validate manifests
+        run: >-
+          kubeconform -strict -summary -output text
+          -skip CustomResourceDefinition
+          -schema-location default
+          -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+          "$RUNNER_TEMP"/kubernetes*.yaml

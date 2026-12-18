@@ -6,7 +6,7 @@ on:
   issues:
     types: [edited]
   workflow_run:
-    workflows: [Terraform, Secret Scanning]
+    workflows: [Terraform, Secret Scanning, Kubernetes]
     types: [completed]
     branches: ["renovate/**"]
   workflow_dispatch:
