@@ -31,6 +31,8 @@ data:
           name: admin
         attrs:
           is_superuser: true
+          attributes:
+            goauthentik.io/user/token-maximum-lifetime: days=365
       - model: authentik_core.group
         id: member
         identifiers:
