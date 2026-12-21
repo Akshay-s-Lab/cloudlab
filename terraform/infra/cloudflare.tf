@@ -45,7 +45,6 @@ locals {
     "romarr.kakatkarakshay.dev",
     "rusk.kakatkarakshay.dev",
     "sabnzbd.kakatkarakshay.dev",
-    "sonarr-anime.kakatkarakshay.dev",
     "sonarr.kakatkarakshay.dev",
   ]
 }
