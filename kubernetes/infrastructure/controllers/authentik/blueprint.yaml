@@ -507,6 +507,50 @@ data:
           meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/bazarr.svg
 
       - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-infinidysk
+        identifiers:
+          name: fuyu-infinidysk
+        attrs:
+          mode: forward_single
+          external_host: https://infinidysk.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-infinidysk
+        identifiers:
+          slug: fuyu-infinidysk
+        attrs:
+          name: InfiniDysk
+          provider: !KeyOf fuyu-infinidysk
+          meta_description: Usenet streaming
+          meta_launch_url: https://infinidysk.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/infinidysk/infinidysk@v2.3.0/ui/public/logo.svg
+
+      - model: authentik_providers_proxy.proxyprovider
+        id: fuyu-altmount
+        identifiers:
+          name: fuyu-altmount
+        attrs:
+          mode: forward_single
+          external_host: https://altmount.kakatkarakshay.dev
+          authorization_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+          invalidation_flow:
+            !Find [authentik_flows.flow, [slug, default-provider-invalidation-flow]]
+      - model: authentik_core.application
+        id: app-fuyu-altmount
+        identifiers:
+          slug: fuyu-altmount
+        attrs:
+          name: AltMount
+          provider: !KeyOf fuyu-altmount
+          meta_description: Usenet streaming
+          meta_launch_url: https://altmount.kakatkarakshay.dev/
+          meta_icon: https://cdn.jsdelivr.net/gh/kipsilabs/altmount@v0.4.0/frontend/public/logo.png
+
+      - model: authentik_providers_proxy.proxyprovider
         id: fuyu-romarr
         identifiers:
           name: fuyu-romarr
@@ -806,6 +850,18 @@ data:
           order: 0
       - model: authentik_policies.policybinding
         identifiers:
+          target: !KeyOf app-fuyu-infinidysk
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf app-fuyu-altmount
+          group: !KeyOf admin
+        attrs:
+          order: 0
+      - model: authentik_policies.policybinding
+        identifiers:
           target: !KeyOf app-fuyu-sonarr-anime
           group: !KeyOf admin
         attrs:
@@ -981,6 +1037,8 @@ data:
             - !KeyOf fuyu-sonarr
             - !KeyOf fuyu-sonarr-anime
             - !KeyOf fuyu-cleanuparr
+            - !KeyOf fuyu-infinidysk
+            - !KeyOf fuyu-altmount
             - !KeyOf fuyu-radarr
             - !KeyOf fuyu-prowlarr
             - !KeyOf fuyu-bazarr
