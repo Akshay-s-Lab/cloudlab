@@ -34,7 +34,6 @@ resource "cloudflare_account_token" "external_dns" {
 
 locals {
   fuyu_forward_auth_hosts = [
-    "altmount.kakatkarakshay.dev",
     "bazarr.kakatkarakshay.dev",
     "biscuit.kakatkarakshay.dev",
     "cleanuparr.kakatkarakshay.dev",
