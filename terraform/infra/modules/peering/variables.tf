@@ -62,6 +62,6 @@ variable "tenancy_2_vpn_gateway_id" {
   type = string
 }
 
-variable "vpn_cidr" {
-  type = string
+variable "vpn_cidrs" {
+  type = list(string)
 }

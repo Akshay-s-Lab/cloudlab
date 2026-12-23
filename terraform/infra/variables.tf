@@ -332,14 +332,14 @@ variable "fuyu_asn" {
   default     = 65001
 }
 
-variable "fuyu_cidr" {
-  description = "Private IPv4 CIDR reachable through Fuyu."
-  type        = string
-  default     = "192.168.50.0/24"
+variable "vpn_cidrs" {
+  description = "Private IPv4 CIDRs reachable through the site-to-site VPN: the home and Fuyu networks, then Fuyu's Rusk and egress containers."
+  type        = list(string)
+  default     = ["192.168.0.0/16", "10.233.0.0/16", "10.234.0.0/15"]
 
   validation {
-    condition     = can(cidrnetmask(var.fuyu_cidr))
-    error_message = "fuyu_cidr must be a valid IPv4 CIDR."
+    condition     = alltrue([for cidr in var.vpn_cidrs : can(cidrnetmask(cidr))])
+    error_message = "Every vpn_cidrs entry must be a valid IPv4 CIDR."
   }
 }
 

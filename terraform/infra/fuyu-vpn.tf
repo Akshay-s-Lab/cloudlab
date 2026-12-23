@@ -6,7 +6,7 @@ module "tenancy_1_fuyu_vpn" {
   display_name   = "cloudlab-fuyu"
   peer_public_ip = var.fuyu_public_ip
   peer_asn       = var.fuyu_asn
-  peer_cidr      = var.fuyu_cidr
+  peer_cidrs     = var.vpn_cidrs
   tunnel_cidrs   = ["192.168.51.0/30", "192.168.51.4/30"]
   shared_secret  = var.tenancy_1_fuyu_vpn_secret
 
@@ -23,7 +23,7 @@ module "tenancy_2_fuyu_vpn" {
   display_name   = "cloudlab-fuyu"
   peer_public_ip = var.fuyu_public_ip
   peer_asn       = var.fuyu_asn
-  peer_cidr      = var.fuyu_cidr
+  peer_cidrs     = var.vpn_cidrs
   tunnel_cidrs   = ["192.168.51.8/30", "192.168.51.12/30"]
   shared_secret  = var.tenancy_2_fuyu_vpn_secret
 

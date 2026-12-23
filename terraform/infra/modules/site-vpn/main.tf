@@ -24,7 +24,7 @@ resource "oci_core_ipsec" "this" {
   cpe_id         = oci_core_cpe.peer.id
   drg_id         = oci_core_drg.this.id
   display_name   = var.display_name
-  static_routes  = [var.peer_cidr]
+  static_routes  = var.peer_cidrs
 }
 
 data "oci_core_ipsec_connection_tunnels" "this" {

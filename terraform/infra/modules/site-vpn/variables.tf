@@ -18,8 +18,8 @@ variable "peer_asn" {
   type = number
 }
 
-variable "peer_cidr" {
-  type = string
+variable "peer_cidrs" {
+  type = list(string)
 }
 
 variable "tunnel_cidrs" {
