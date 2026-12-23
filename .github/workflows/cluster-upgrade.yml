@@ -19,7 +19,7 @@ jobs:
   upgrade:
     name: Upgrade Cluster
     runs-on: cloudlab-infra
-    timeout-minutes: 180
+    timeout-minutes: 360
     defaults:
       run:
         shell: bash
