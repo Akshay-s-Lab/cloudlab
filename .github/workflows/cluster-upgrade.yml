@@ -19,7 +19,7 @@ jobs:
   upgrade:
     name: Upgrade Cluster
     runs-on: cloudlab-infra
-    timeout-minutes: 90
+    timeout-minutes: 180
     defaults:
       run:
         shell: bash
@@ -211,12 +211,28 @@ jobs:
             return 1
           }
 
+          wait_for_storage() {
+            local attempt degraded
+            for attempt in {1..180}; do
+              if degraded="$(kubectl get volumes.longhorn.io --namespace longhorn-system --output json \
+                | jq '[.items[] | select(.status.state != "detached" and .status.robustness != "healthy")] | length')" \
+                && [[ "$degraded" == 0 ]]; then
+                return
+              fi
+              sleep 10
+            done
+
+            echo "Longhorn volumes did not regain all replicas within 30 minutes" >&2
+            return 1
+          }
+
           check_health
 
           for node in "${nodes[@]}"; do
             current_talos="$(current_talos_version "$node")"
             check_upgrade_path Talos "$current_talos" "$TARGET_TALOS"
             if [[ "$current_talos" != "$TARGET_TALOS" || "$(node_schematic "$node")" != "$target_schematic" ]]; then
+              wait_for_storage
               talosctl upgrade \
                 --nodes "$node" \
                 --image "$(installer_image "$node")" \
