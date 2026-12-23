@@ -34,7 +34,7 @@ spec:
       csiAllowedTopologyKeys: topology.cloudlab.io/location
       createDefaultDiskLabeledNodes: true
       defaultDataPath: /var/mnt/longhorn
-      defaultReplicaCount: 3
+      defaultReplicaCount: 2
       guaranteedInstanceManagerCPU: '{"v1":"3","v2":"3"}'
       replicaAutoBalance: best-effort
       restoreConcurrentLimit: 2
