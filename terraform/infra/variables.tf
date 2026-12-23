@@ -319,3 +319,38 @@ variable "github_actions_app_private_key" {
   type        = string
   sensitive   = true
 }
+
+variable "fuyu_public_ip" {
+  description = "Public IPv4 address of Fuyu's end of the site-to-site VPN."
+  type        = string
+  default     = "81.7.10.19"
+}
+
+variable "fuyu_asn" {
+  description = "BGP ASN Fuyu announces its private network from."
+  type        = number
+  default     = 65001
+}
+
+variable "vpn_cidrs" {
+  description = "Private IPv4 space handed to the site-to-site VPN gateway, which learns the actual networks over BGP."
+  type        = list(string)
+  default     = ["10.0.0.0/8", "100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
+
+  validation {
+    condition     = alltrue([for cidr in var.vpn_cidrs : can(cidrnetmask(cidr))])
+    error_message = "Every vpn_cidrs entry must be a valid IPv4 CIDR."
+  }
+}
+
+variable "tenancy_1_fuyu_vpn_secret" {
+  description = "Pre-shared key for the VPN between tenancy 1 and Fuyu."
+  type        = string
+  sensitive   = true
+}
+
+variable "tenancy_2_fuyu_vpn_secret" {
+  description = "Pre-shared key for the VPN between tenancy 2 and Fuyu."
+  type        = string
+  sensitive   = true
+}

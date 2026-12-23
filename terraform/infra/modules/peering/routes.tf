@@ -29,7 +29,14 @@ resource "oci_core_route_table" "tenancy_1" {
     network_entity_id = oci_core_internet_gateway.tenancy_1.id
   }
 
-
+  dynamic "route_rules" {
+    for_each = var.vpn_cidrs
+    content {
+      destination       = route_rules.value
+      destination_type  = "CIDR_BLOCK"
+      network_entity_id = var.tenancy_1_vpn_gateway_id
+    }
+  }
 }
 
 resource "oci_core_route_table" "tenancy_2" {
@@ -63,7 +70,14 @@ resource "oci_core_route_table" "tenancy_2" {
     network_entity_id = oci_core_internet_gateway.tenancy_2.id
   }
 
-
+  dynamic "route_rules" {
+    for_each = var.vpn_cidrs
+    content {
+      destination       = route_rules.value
+      destination_type  = "CIDR_BLOCK"
+      network_entity_id = var.tenancy_2_vpn_gateway_id
+    }
+  }
 }
 
 resource "oci_core_nat_gateway" "tenancy_1" {

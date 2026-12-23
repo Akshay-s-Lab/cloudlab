@@ -39,6 +39,17 @@ resource "oci_core_security_list" "tenancy_1" {
 
 
 
+  dynamic "ingress_security_rules" {
+    for_each = var.vpn_cidrs
+    content {
+      protocol    = "all"
+      source      = ingress_security_rules.value
+      source_type = "CIDR_BLOCK"
+      stateless   = false
+      description = "Allow all traffic from the site-to-site VPN"
+    }
+  }
+
   egress_security_rules {
     protocol         = "all"
     destination      = var.tenancy_1_vcn_cidr
@@ -112,6 +123,17 @@ resource "oci_core_security_list" "tenancy_2" {
   }
 
 
+
+  dynamic "ingress_security_rules" {
+    for_each = var.vpn_cidrs
+    content {
+      protocol    = "all"
+      source      = ingress_security_rules.value
+      source_type = "CIDR_BLOCK"
+      stateless   = false
+      description = "Allow all traffic from the site-to-site VPN"
+    }
+  }
 
   egress_security_rules {
     protocol         = "all"

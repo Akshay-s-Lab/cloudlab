@@ -53,3 +53,15 @@ variable "requestor_group_name" {
 variable "requestor_group_ocid" {
   type = string
 }
+
+variable "tenancy_1_vpn_gateway_id" {
+  type = string
+}
+
+variable "tenancy_2_vpn_gateway_id" {
+  type = string
+}
+
+variable "vpn_cidrs" {
+  type = list(string)
+}
