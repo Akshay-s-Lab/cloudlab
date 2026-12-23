@@ -3,9 +3,36 @@ resource "oci_core_drg" "this" {
   display_name   = var.display_name
 }
 
+resource "oci_core_drg_route_distribution" "tunnels" {
+  drg_id            = oci_core_drg.this.id
+  display_name      = "${var.display_name}-tunnels"
+  distribution_type = "IMPORT"
+}
+
+resource "oci_core_drg_route_distribution_statement" "tunnels" {
+  drg_route_distribution_id = oci_core_drg_route_distribution.tunnels.id
+  action                    = "ACCEPT"
+  priority                  = 1
+
+  match_criteria {
+    match_type      = "DRG_ATTACHMENT_TYPE"
+    attachment_type = "IPSEC_TUNNEL"
+  }
+}
+
+resource "oci_core_drg_route_table" "vcn" {
+  drg_id                           = oci_core_drg.this.id
+  display_name                     = "${var.display_name}-vcn"
+  import_drg_route_distribution_id = oci_core_drg_route_distribution.tunnels.id
+  is_ecmp_enabled                  = true
+
+  depends_on = [oci_core_drg_route_distribution_statement.tunnels]
+}
+
 resource "oci_core_drg_attachment" "vcn" {
-  drg_id       = oci_core_drg.this.id
-  display_name = var.display_name
+  drg_id             = oci_core_drg.this.id
+  display_name       = var.display_name
+  drg_route_table_id = oci_core_drg_route_table.vcn.id
 
   network_details {
     id   = var.vcn_id
