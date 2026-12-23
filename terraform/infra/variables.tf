@@ -333,9 +333,9 @@ variable "fuyu_asn" {
 }
 
 variable "vpn_cidrs" {
-  description = "Private IPv4 CIDRs reachable through the site-to-site VPN: the home and Fuyu networks, then Fuyu's Rusk and egress containers."
+  description = "Private IPv4 space handed to the site-to-site VPN gateway, which learns the actual networks over BGP."
   type        = list(string)
-  default     = ["192.168.0.0/16", "10.233.0.0/16", "10.234.0.0/15"]
+  default     = ["10.0.0.0/8", "100.64.0.0/10", "172.16.0.0/12", "192.168.0.0/16"]
 
   validation {
     condition     = alltrue([for cidr in var.vpn_cidrs : can(cidrnetmask(cidr))])
