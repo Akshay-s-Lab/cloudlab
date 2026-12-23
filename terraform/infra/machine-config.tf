@@ -20,8 +20,10 @@ data "talos_machine_configuration" "control_plane" {
           ]
         }
         sysctls = {
-          "net.ipv4.ip_forward"          = "1"
-          "net.ipv6.conf.all.forwarding" = "1"
+          "net.ipv4.ip_forward"             = "1"
+          "net.ipv4.tcp_congestion_control" = "bbr"
+          "net.ipv4.tcp_wmem"               = "4096 65536 33554432"
+          "net.ipv6.conf.all.forwarding"    = "1"
         }
         time = {
           servers = ["169.254.169.254"]
@@ -161,8 +163,10 @@ data "talos_machine_configuration" "worker" {
           ]
         }
         sysctls = {
-          "net.ipv4.ip_forward"          = "1"
-          "net.ipv6.conf.all.forwarding" = "1"
+          "net.ipv4.ip_forward"             = "1"
+          "net.ipv4.tcp_congestion_control" = "bbr"
+          "net.ipv4.tcp_wmem"               = "4096 65536 33554432"
+          "net.ipv6.conf.all.forwarding"    = "1"
         }
         time = {
           servers = ["169.254.169.254"]
