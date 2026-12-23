@@ -220,6 +220,7 @@ jobs:
               talosctl upgrade \
                 --nodes "$node" \
                 --image "$(installer_image "$node")" \
+                --k8s-endpoint "$ENDPOINT" \
                 --wait \
                 --timeout 30m
               test "$(current_talos_version "$node")" = "$TARGET_TALOS"
