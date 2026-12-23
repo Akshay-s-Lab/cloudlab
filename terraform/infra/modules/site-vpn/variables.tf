@@ -1,0 +1,38 @@
+variable "compartment_id" {
+  type = string
+}
+
+variable "vcn_id" {
+  type = string
+}
+
+variable "display_name" {
+  type = string
+}
+
+variable "peer_public_ip" {
+  type = string
+}
+
+variable "peer_asn" {
+  type = number
+}
+
+variable "peer_cidr" {
+  type = string
+}
+
+variable "tunnel_cidrs" {
+  description = "One /30 per tunnel. The peer takes the first address and Oracle the second."
+  type        = list(string)
+
+  validation {
+    condition     = length(var.tunnel_cidrs) == 2 && alltrue([for cidr in var.tunnel_cidrs : endswith(cidr, "/30")])
+    error_message = "tunnel_cidrs must contain exactly two /30 CIDRs."
+  }
+}
+
+variable "shared_secret" {
+  type      = string
+  sensitive = true
+}

@@ -64,6 +64,10 @@ module "cross_tenancy_peering" {
   tenancy_2_vcn_ipv6_cidr    = module.tenancy_2_vcn.ipv6_cidr_block
   tenancy_2_subnet_cidr      = var.tenancy_2_subnet_cidr
 
+  tenancy_1_vpn_gateway_id = module.tenancy_1_fuyu_vpn.gateway_id
+  tenancy_2_vpn_gateway_id = module.tenancy_2_fuyu_vpn.gateway_id
+  vpn_cidr                 = var.fuyu_cidr
+
   requestor_group_name = var.requestor_group_name
   requestor_group_ocid = data.oci_identity_groups.requestor.groups[0].id
 

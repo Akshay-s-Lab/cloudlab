@@ -358,7 +358,11 @@ resource "oci_core_route_table" "nlb" {
     network_entity_id = module.cross_tenancy_peering.tenancy_1_local_peering_gateway_id
   }
 
-
+  route_rules {
+    destination       = var.fuyu_cidr
+    destination_type  = "CIDR_BLOCK"
+    network_entity_id = module.tenancy_1_fuyu_vpn.gateway_id
+  }
 }
 
 resource "oci_core_route_table" "nlb_tenancy_2" {
@@ -392,7 +396,11 @@ resource "oci_core_route_table" "nlb_tenancy_2" {
     network_entity_id = module.cross_tenancy_peering.tenancy_2_local_peering_gateway_id
   }
 
-
+  route_rules {
+    destination       = var.fuyu_cidr
+    destination_type  = "CIDR_BLOCK"
+    network_entity_id = module.tenancy_2_fuyu_vpn.gateway_id
+  }
 }
 
 resource "oci_core_public_ip" "control_plane" {

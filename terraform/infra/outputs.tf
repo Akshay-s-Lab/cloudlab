@@ -175,3 +175,8 @@ output "infisical_project_id" {
   description = "ID of the CloudLab Infisical project."
   value       = infisical_project.cloudlab.id
 }
+
+output "fuyu_vpn_tunnel_endpoints" {
+  description = "Oracle's public address for each tunnel to Fuyu, keyed by tunnel CIDR."
+  value       = merge(module.tenancy_1_fuyu_vpn.tunnel_endpoints, module.tenancy_2_fuyu_vpn.tunnel_endpoints)
+}
