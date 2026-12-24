@@ -7,7 +7,7 @@ resource "oci_core_volume_backup_policy" "tenancy_1" {
   schedules {
     backup_type       = "INCREMENTAL"
     period            = "ONE_DAY"
-    retention_seconds = 172800
+    retention_seconds = 165600
     offset_type       = "STRUCTURED"
     hour_of_day       = 2
     time_zone         = "UTC"
@@ -23,7 +23,7 @@ resource "oci_core_volume_backup_policy" "tenancy_2" {
   schedules {
     backup_type       = "INCREMENTAL"
     period            = "ONE_DAY"
-    retention_seconds = 172800
+    retention_seconds = 165600
     offset_type       = "STRUCTURED"
     hour_of_day       = 2
     time_zone         = "UTC"
