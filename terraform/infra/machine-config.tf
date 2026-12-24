@@ -97,6 +97,12 @@ data "talos_machine_configuration" "control_plane" {
       resources     = { requests = { cpu = "100m", memory = "1Gi" } }
     }),
     yamlencode({
+      apiVersion                  = "v1alpha1"
+      kind                        = "KubeTalosAPIAccessConfig"
+      allowedRoles                = ["os:etcd:backup"]
+      allowedKubernetesNamespaces = ["talos-backup"]
+    }),
+    yamlencode({
       apiVersion = "v1alpha1"
       kind       = "KubeControllerManagerConfig"
       extraArgs  = { bind-address = "0.0.0.0", terminated-pod-gc-threshold = "1" }
