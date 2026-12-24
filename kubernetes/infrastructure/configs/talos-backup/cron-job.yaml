@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: talos-backup
+  namespace: talos-backup
+spec:
+  schedule: 30 2 * * *
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: talos-backup
+              image: ghcr.io/siderolabs/talos-backup:v0.1.0@sha256:3635df0be0862d71bba7a34dca3e7f7c790887f5c5d0129002191c4c2d92dd15
+              env:
+                - name: BUCKET
+                  value: etcd
+                - name: ENABLE_COMPRESSION
+                  value: "true"
+                - name: AGE_RECIPIENT_PUBLIC_KEY
+                  value: age1m5wp34eecpz84zt0m7mr597a82syyyf5pgkgacwlw4sh4z9m5gqsu9qcal,age1qcset4m0397kgvtdrn6fet2ahn8nly7p42yw6j2n8jz5hrpheeuqxgmz23
+              envFrom:
+                - secretRef:
+                    name: talos-backup-idrive
+              volumeMounts:
+                - name: talos-secrets
+                  mountPath: /var/run/secrets/talos.dev
+          volumes:
+            - name: talos-secrets
+              secret:
+                secretName: talos-backup
