@@ -8,3 +8,4 @@ resources:
   - longhorn-route.yaml
   - traefik-certificates.yaml
   - actions-runners
+  - talos-backup
