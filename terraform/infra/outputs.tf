@@ -180,3 +180,8 @@ output "fuyu_vpn_tunnel_endpoints" {
   description = "Oracle's public address for each tunnel to Fuyu, keyed by tunnel CIDR."
   value       = merge(module.tenancy_1_fuyu_vpn.tunnel_endpoints, module.tenancy_2_fuyu_vpn.tunnel_endpoints)
 }
+
+output "home_vpn_tunnel_endpoints" {
+  description = "Oracle's public address for each tunnel to home, keyed by tunnel CIDR."
+  value       = merge(module.tenancy_1_home_vpn.tunnel_endpoints, module.tenancy_2_home_vpn.tunnel_endpoints)
+}
