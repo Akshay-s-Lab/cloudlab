@@ -314,6 +314,7 @@ resource "random_password" "obsidian" {
 
   length  = 40
   special = false
+  keepers = each.key == "LIVESYNC_PASSWORD" ? { rotated = "2026-12-25" } : null
 }
 
 resource "infisical_secret" "obsidian" {
