@@ -40,4 +40,13 @@ resource "oci_core_ipsec_connection_tunnel_management" "this" {
     customer_interface_ip = "${cidrhost(var.tunnel_cidrs[count.index], 1)}/30"
     oracle_interface_ip   = "${cidrhost(var.tunnel_cidrs[count.index], 2)}/30"
   }
+
+  # Oracle only accepts the first key renewal with the group of the IKE session, which is GROUP20.
+  phase_two_details {
+    is_custom_phase_two_config  = true
+    custom_encryption_algorithm = "AES_256_GCM"
+    is_pfs_enabled              = true
+    dh_group                    = "GROUP20"
+    lifetime                    = 3600
+  }
 }
