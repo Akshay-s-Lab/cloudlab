@@ -58,6 +58,9 @@ jobs:
       TF_VAR_thanos_bucket: ${{ vars.TF_VAR_THANOS_BUCKET }}
       TF_VAR_tenancy_1_fuyu_vpn_secret: ${{ secrets.TF_VAR_TENANCY_1_FUYU_VPN_SECRET }}
       TF_VAR_tenancy_2_fuyu_vpn_secret: ${{ secrets.TF_VAR_TENANCY_2_FUYU_VPN_SECRET }}
+      TF_VAR_home_public_ip: ${{ secrets.TF_VAR_HOME_PUBLIC_IP }}
+      TF_VAR_tenancy_1_home_vpn_secret: ${{ secrets.TF_VAR_TENANCY_1_HOME_VPN_SECRET }}
+      TF_VAR_tenancy_2_home_vpn_secret: ${{ secrets.TF_VAR_TENANCY_2_HOME_VPN_SECRET }}
       TF_VAR_github_packages_token: ${{ secrets.TF_VAR_GITHUB_PACKAGES_TOKEN }}
       TF_VAR_github_actions_app_private_key: ${{ secrets.TF_VAR_GITHUB_ACTIONS_APP_PRIVATE_KEY }}
       TF_VAR_codex_lb_encryption_key: ${{ secrets.TF_VAR_CODEX_LB_ENCRYPTION_KEY }}

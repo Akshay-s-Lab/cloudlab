@@ -354,3 +354,33 @@ variable "tenancy_2_fuyu_vpn_secret" {
   type        = string
   sensitive   = true
 }
+
+variable "home_public_ip" {
+  description = "Public IPv4 address the home router connects from. Oracle ignores the router from any other address."
+  type        = string
+  sensitive   = true
+}
+
+variable "home_hostname" {
+  description = "Name the home router identifies itself with."
+  type        = string
+  default     = "opnsense.lan"
+}
+
+variable "home_asn" {
+  description = "BGP ASN the home router announces its networks from."
+  type        = number
+  default     = 65002
+}
+
+variable "tenancy_1_home_vpn_secret" {
+  description = "Pre-shared key for the VPN between tenancy 1 and home."
+  type        = string
+  sensitive   = true
+}
+
+variable "tenancy_2_home_vpn_secret" {
+  description = "Pre-shared key for the VPN between tenancy 2 and home."
+  type        = string
+  sensitive   = true
+}
