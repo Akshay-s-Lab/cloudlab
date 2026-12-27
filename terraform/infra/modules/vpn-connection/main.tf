@@ -49,4 +49,8 @@ resource "oci_core_ipsec_connection_tunnel_management" "this" {
     dh_group                    = "GROUP20"
     lifetime                    = 3600
   }
+
+  lifecycle {
+    replace_triggered_by = [oci_core_ipsec.this.id]
+  }
 }

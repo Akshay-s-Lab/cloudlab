@@ -185,3 +185,11 @@ output "home_vpn_tunnel_endpoints" {
   description = "Oracle's public address for each tunnel to home, keyed by tunnel CIDR."
   value       = merge(module.tenancy_1_home_vpn.tunnel_endpoints, module.tenancy_2_home_vpn.tunnel_endpoints)
 }
+
+output "home_vpn_users" {
+  description = "OCIDs of the users Yuzu repairs the VPN to home with."
+  value = {
+    tenancy_1 = module.tenancy_1_home_vpn_access.user_id
+    tenancy_2 = module.tenancy_2_home_vpn_access.user_id
+  }
+}
