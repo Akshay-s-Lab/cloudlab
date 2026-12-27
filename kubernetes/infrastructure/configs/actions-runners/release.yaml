@@ -28,7 +28,7 @@ spec:
     githubConfigSecret: github-app
     runnerScaleSetName: cloudlab
     scaleSetLabels:
-      - lab
+      - self-hosted
     minRunners: 0
     maxRunners: 3
     containerMode:
