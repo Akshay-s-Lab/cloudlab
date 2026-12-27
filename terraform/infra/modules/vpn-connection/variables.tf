@@ -6,6 +6,11 @@ variable "gateway_id" {
   type = string
 }
 
+variable "route_table_id" {
+  description = "Gateway route table for traffic from the tunnels, also advertised to the peer."
+  type        = string
+}
+
 variable "display_name" {
   type = string
 }

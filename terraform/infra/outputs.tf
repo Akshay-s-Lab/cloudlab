@@ -28,6 +28,11 @@ output "peering_status" {
   value       = module.cross_tenancy_peering.peering_status
 }
 
+output "gateway_peering_status" {
+  description = "State of the peering between the VPN gateways of both tenancies."
+  value       = module.gateway_peering.peering_status
+}
+
 output "control_plane_endpoint" {
   description = "Public Kubernetes API endpoint."
   value       = "https://${local.cluster_api_ip}:6443"
