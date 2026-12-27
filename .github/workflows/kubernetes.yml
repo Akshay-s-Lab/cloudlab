@@ -20,7 +20,7 @@ permissions:
 jobs:
   validate:
     name: validate
-    runs-on: lab
+    runs-on: self-hosted
     timeout-minutes: 10
 
     steps:
