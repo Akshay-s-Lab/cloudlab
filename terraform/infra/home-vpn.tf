@@ -18,6 +18,7 @@ module "tenancy_1_home_vpn" {
 
   compartment_id = var.tenancy_1_compartment_ocid
   gateway_id     = module.tenancy_1_fuyu_vpn.gateway_id
+  route_table_id = module.tenancy_1_fuyu_vpn.tunnel_route_table_id
   display_name   = "cloudlab-home"
   peer_public_ip = one([for cpe in data.oci_core_cpes.tenancy_1.cpes : cpe.ip_address if cpe.display_name == local.home_address_name])
   peer_hostname  = "home-1.lan"
@@ -48,6 +49,7 @@ module "tenancy_2_home_vpn" {
 
   compartment_id = var.tenancy_2_compartment_ocid
   gateway_id     = module.tenancy_2_fuyu_vpn.gateway_id
+  route_table_id = module.tenancy_2_fuyu_vpn.tunnel_route_table_id
   display_name   = "cloudlab-home"
   peer_public_ip = one([for cpe in data.oci_core_cpes.tenancy_2.cpes : cpe.ip_address if cpe.display_name == local.home_address_name])
   peer_hostname  = "home-2.lan"

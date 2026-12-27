@@ -20,13 +20,54 @@ resource "oci_core_drg_route_distribution_statement" "tunnels" {
   }
 }
 
+resource "oci_core_drg_route_distribution_statement" "peer_gateway" {
+  drg_route_distribution_id = oci_core_drg_route_distribution.tunnels.id
+  action                    = "ACCEPT"
+  priority                  = 2
+
+  match_criteria {
+    match_type      = "DRG_ATTACHMENT_TYPE"
+    attachment_type = "REMOTE_PEERING_CONNECTION"
+  }
+}
+
 resource "oci_core_drg_route_table" "vcn" {
   drg_id                           = oci_core_drg.this.id
   display_name                     = "${var.display_name}-vcn"
   import_drg_route_distribution_id = oci_core_drg_route_distribution.tunnels.id
   is_ecmp_enabled                  = true
 
-  depends_on = [oci_core_drg_route_distribution_statement.tunnels]
+  depends_on = [
+    oci_core_drg_route_distribution_statement.tunnels,
+    oci_core_drg_route_distribution_statement.peer_gateway,
+  ]
+}
+
+resource "oci_core_drg_route_distribution" "networks" {
+  drg_id            = oci_core_drg.this.id
+  display_name      = "${var.display_name}-networks"
+  distribution_type = "IMPORT"
+}
+
+resource "oci_core_drg_route_distribution_statement" "networks" {
+  for_each = { VCN = 1, REMOTE_PEERING_CONNECTION = 2 }
+
+  drg_route_distribution_id = oci_core_drg_route_distribution.networks.id
+  action                    = "ACCEPT"
+  priority                  = each.value
+
+  match_criteria {
+    match_type      = "DRG_ATTACHMENT_TYPE"
+    attachment_type = each.key
+  }
+}
+
+resource "oci_core_drg_route_table" "tunnels" {
+  drg_id                           = oci_core_drg.this.id
+  display_name                     = "${var.display_name}-tunnels"
+  import_drg_route_distribution_id = oci_core_drg_route_distribution.networks.id
+
+  depends_on = [oci_core_drg_route_distribution_statement.networks]
 }
 
 resource "oci_core_drg_attachment" "vcn" {
@@ -45,6 +86,7 @@ module "connection" {
 
   compartment_id = var.compartment_id
   gateway_id     = oci_core_drg.this.id
+  route_table_id = oci_core_drg_route_table.tunnels.id
   display_name   = var.display_name
   peer_public_ip = var.peer_public_ip
   peer_asn       = var.peer_asn

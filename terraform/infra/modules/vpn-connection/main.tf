@@ -54,3 +54,18 @@ resource "oci_core_ipsec_connection_tunnel_management" "this" {
     replace_triggered_by = [oci_core_ipsec.this.id]
   }
 }
+
+resource "oci_core_drg_attachment_management" "this" {
+  count = 2
+
+  compartment_id     = var.compartment_id
+  drg_id             = var.gateway_id
+  attachment_type    = "IPSEC_TUNNEL"
+  network_id         = local.tunnel_ids[count.index]
+  display_name       = "${var.display_name}-${count.index + 1}"
+  drg_route_table_id = var.route_table_id
+
+  lifecycle {
+    replace_triggered_by = [oci_core_ipsec.this.id]
+  }
+}
