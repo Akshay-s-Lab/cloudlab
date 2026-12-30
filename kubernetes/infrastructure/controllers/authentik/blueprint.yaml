@@ -48,6 +48,9 @@ data:
           name: Akshay Kakatkar
           email: !Env ROOT_EMAIL
           is_active: true
+          attributes:
+            given_name: Akshay
+            family_name: Kakatkar
           groups:
             - !Find [authentik_core.group, [name, authentik Admins]]
             - !KeyOf admin
