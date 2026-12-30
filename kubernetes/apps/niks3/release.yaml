@@ -1,0 +1,58 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: niks3
+  namespace: flux-system
+spec:
+  interval: 30m
+  timeout: 10m
+  releaseName: niks3
+  targetNamespace: niks3
+  valuesFrom:
+    - kind: Secret
+      name: niks3-values
+  chartRef:
+    kind: OCIRepository
+    name: niks3
+  install:
+    remediation:
+      retries: 5
+  upgrade:
+    remediation:
+      retries: 5
+  values:
+    image:
+      repository: ghcr.io/mic92/niks3
+      tag: v1.20.0@sha256:10241355e87df937d0f8a568434b7b2c88a8bb5e23e811dfac624f150da5c14e
+    database:
+      existingSecret: niks3-postgresql-app
+    s3:
+      bucket: nix-cache
+      region: auto
+      existingSecret: niks3
+    auth:
+      existingSecret: niks3
+      oidcProviders:
+        github:
+          issuer: https://token.actions.githubusercontent.com
+          audience: https://niks3.kakatkarakshay.dev
+          bound_claims:
+            repository:
+              - Akshay-s-Lab/dotfiles
+            ref:
+              - refs/heads/main
+    signing:
+      existingSecret: niks3-signing
+      keys:
+        - signing-key
+    gc:
+      olderThan: 720h
+    metrics:
+      serviceMonitor:
+        enabled: true
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 512Mi
