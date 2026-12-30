@@ -853,6 +853,7 @@ data:
           provider: !KeyOf t3-relay
           meta_description: Sign-in for the T3 Code relay
           meta_launch_url: blank://blank
+          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/t3-code.svg
 
       - model: authentik_policies.policybinding
         identifiers:
