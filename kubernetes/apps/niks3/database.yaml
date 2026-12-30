@@ -1,0 +1,24 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: niks3-postgresql
+  namespace: niks3
+spec:
+  instances: 2
+  primaryUpdateMethod: switchover
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-system-trixie@sha256:f8aaa109a07c3bc960eaca31cb91155ef99b8b343c985021463f8417dc780e84
+  bootstrap:
+    initdb:
+      database: niks3
+      owner: niks3
+  storage:
+    size: 4Gi
+    storageClass: longhorn
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+  resources:
+    requests:
+      cpu: 15m
+      memory: 352Mi

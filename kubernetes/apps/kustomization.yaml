@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - codex-lb
   - kite-relay
+  - niks3
   - obsidian
