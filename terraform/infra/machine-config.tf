@@ -191,6 +191,7 @@ data "talos_machine_configuration" "worker" {
           "nodefs.available"   = "10%"
           "nodefs.inodesFree"  = "5%"
         }
+        imageMaximumGCAge = "168h"
         kubeReserved = {
           memory = "512Mi"
         }
