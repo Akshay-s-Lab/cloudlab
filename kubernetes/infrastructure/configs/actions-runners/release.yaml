@@ -33,6 +33,19 @@ spec:
     maxRunners: 3
     containerMode:
       type: dind
+    template:
+      spec:
+        containers:
+          - name: runner
+            image: ghcr.io/actions/actions-runner:latest
+            command: ["/home/runner/run.sh"]
+            resources:
+              requests:
+                cpu: 100m
+                memory: 1Gi
+              limits:
+                cpu: "1"
+                memory: 6Gi
     listenerTemplate:
       spec:
         containers:
