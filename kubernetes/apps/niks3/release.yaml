@@ -22,8 +22,9 @@ spec:
       retries: 5
   values:
     image:
-      repository: ghcr.io/mic92/niks3
-      tag: v1.20.0@sha256:10241355e87df937d0f8a568434b7b2c88a8bb5e23e811dfac624f150da5c14e
+      repository: ghcr.io/kakatkarakshay/niks3
+      tag: v1.20.1-ka.1@sha256:1249f236e324130aecd35395b9c6a23c0aba6b03a59465e5b26ccaa34cad1448
+    skipSubstituted: true
     database:
       existingSecret: niks3-postgresql-app
     s3:
