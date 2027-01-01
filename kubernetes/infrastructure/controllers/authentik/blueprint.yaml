@@ -80,12 +80,6 @@ data:
         state: absent
         identifiers:
           slug: headlamp
-        attrs:
-          name: Headlamp
-          provider: !KeyOf headlamp
-          meta_description: Kubernetes cluster UI
-          meta_launch_url: https://headlamp.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/headlamp.svg
 
       - model: authentik_providers_oauth2.oauth2provider
         id: kubernetes
@@ -188,12 +182,6 @@ data:
         state: absent
         identifiers:
           slug: netbird
-        attrs:
-          name: NetBird
-          provider: !KeyOf netbird
-          meta_description: Mesh VPN
-          meta_launch_url: https://netbird.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/netbird.svg
 
       - model: authentik_providers_proxy.proxyprovider
         id: longhorn
