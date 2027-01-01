@@ -121,12 +121,6 @@ data:
         state: absent
         identifiers:
           slug: kubernetes
-        attrs:
-          name: Kubernetes
-          provider: !KeyOf kubernetes
-          meta_description: Kubernetes authentication
-          meta_launch_url: https://headlamp.kakatkarakshay.dev/
-          meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/kubernetes.svg
 
       - model: authentik_providers_oauth2.oauth2provider
         id: home-assistant
