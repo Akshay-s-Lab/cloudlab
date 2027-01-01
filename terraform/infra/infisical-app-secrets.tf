@@ -255,6 +255,19 @@ resource "infisical_secret" "authentik_romm_client_secret" {
   value        = random_password.authentik_romm_client_secret.result
 }
 
+resource "random_password" "authentik_seerr_client_secret" {
+  length  = 64
+  special = false
+}
+
+resource "infisical_secret" "authentik_seerr_client_secret" {
+  workspace_id = infisical_project.cloudlab.id
+  env_slug     = var.infisical_environment_slug
+  folder_path  = infisical_secret_folder.authentik.path
+  name         = "SEERR_CLIENT_SECRET"
+  value        = random_password.authentik_seerr_client_secret.result
+}
+
 resource "random_password" "authentik_t3_relay_client_secret" {
   length  = 64
   special = false
