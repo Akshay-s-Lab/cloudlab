@@ -1055,24 +1055,12 @@ data:
         attrs:
           order: 0
 
-      - model: authentik_outposts.dockerserviceconnection
-        id: fuyu-docker
-        identifiers:
-          name: fuyu
-        attrs:
-          local: false
-          url: https://81.7.10.19:2376
-          tls_verification:
-            !Find [authentik_crypto.certificatekeypair, [name, fuyu-docker-ca]]
-          tls_authentication:
-            !Find [authentik_crypto.certificatekeypair, [name, fuyu-docker-client]]
-
       - model: authentik_outposts.outpost
         identifiers:
           name: fuyu
         attrs:
           type: proxy
-          service_connection: !KeyOf fuyu-docker
+          service_connection: null
           providers:
             - !KeyOf fuyu-requests
             - !KeyOf fuyu-sonarr
@@ -1090,10 +1078,21 @@ data:
             authentik_host: https://auth.kakatkarakshay.dev
             authentik_host_browser: https://auth.kakatkarakshay.dev
             authentik_host_insecure: false
-            docker_map_ports: true
             log_level: info
             object_naming_template: ak-outpost-%(name)s
             refresh_interval: minutes=5
+      - model: authentik_outposts.dockerserviceconnection
+        state: absent
+        identifiers:
+          name: fuyu
+      - model: authentik_crypto.certificatekeypair
+        state: absent
+        identifiers:
+          name: fuyu-docker-client
+      - model: authentik_crypto.certificatekeypair
+        state: absent
+        identifiers:
+          name: fuyu-docker-ca
 
       - model: authentik_outposts.outpost
         identifiers:
