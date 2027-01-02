@@ -15,7 +15,9 @@ locals {
 
   statements = {
     for name, identity in local.limited : name => concat(
-      identity.read_all ? ["Allow group ${name} to read all-resources in tenancy"] : [],
+      identity.read_all ? ["Allow group ${name} to read all-resources in tenancy"] : [
+        "Allow group ${name} to inspect objects in tenancy where target.bucket.name = '${var.state_bucket}'"
+      ],
       [
         for key in identity.written_state_keys :
         "Allow group ${name} to manage objects in tenancy where all {target.bucket.name = '${var.state_bucket}', any {target.object.name = '${key}', target.object.name = '${key}.lock'}}"
