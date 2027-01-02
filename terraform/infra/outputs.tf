@@ -124,36 +124,6 @@ output "infisical_external_secrets_identity_id" {
   value       = infisical_identity.external_secrets.id
 }
 
-output "cloudflare_api_token" {
-  description = "External-DNS Cloudflare API token, consumed by the homelab cluster so both share one token."
-  value       = cloudflare_account_token.external_dns.value
-  sensitive   = true
-}
-
-output "idrive_access_key_id" {
-  description = "iDrive E2 access key ID, shared with the homelab cluster."
-  value       = var.idrive_access_key_id
-  sensitive   = true
-}
-
-output "idrive_secret_access_key" {
-  description = "iDrive E2 secret access key, shared with the homelab cluster."
-  value       = var.idrive_secret_access_key
-  sensitive   = true
-}
-
-output "idrive_e2_endpoint" {
-  description = "iDrive E2 endpoint URL, shared with the homelab cluster."
-  value       = var.idrive_e2_endpoint
-}
-
-output "idrive_aws_region" {
-  description = "AWS-compatible region for the iDrive E2 credentials, shared with the homelab cluster."
-  value       = var.idrive_aws_region
-}
-
-
-
 output "thanos_ca_cert" {
   description = "CA certificate that clients writing to Thanos are issued from."
   value       = tls_self_signed_cert.thanos_ca.cert_pem

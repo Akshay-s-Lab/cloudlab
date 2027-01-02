@@ -146,6 +146,17 @@ variable "authentik_secret_key" {
   sensitive   = true
 }
 
+variable "longhorn_encryption_key" {
+  description = "Passphrase Longhorn encrypts volumes with. Must outlive the cluster and Terraform state, or backups cannot be restored."
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.longhorn_encryption_key) >= 32
+    error_message = "longhorn_encryption_key must have at least 32 characters."
+  }
+}
+
 variable "cluster_name" {
   description = "Talos and Kubernetes cluster name."
   type        = string
