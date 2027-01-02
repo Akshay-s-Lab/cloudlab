@@ -3,25 +3,8 @@ variable "oci_region" {
   type        = string
 }
 
-variable "oci_fingerprint" {
-  description = "Fingerprint of the shared OCI API signing key."
-  type        = string
-}
-
-variable "oci_private_key" {
-  description = "PEM-encoded private key shared by the two OCI users."
-  type        = string
-  sensitive   = true
-  ephemeral   = true
-}
-
 variable "tenancy_1_ocid" {
   description = "OCID of the requestor tenancy."
-  type        = string
-}
-
-variable "tenancy_1_user_ocid" {
-  description = "OCID of the OCI user in the requestor tenancy."
   type        = string
 }
 
@@ -32,11 +15,6 @@ variable "tenancy_1_compartment_ocid" {
 
 variable "tenancy_2_ocid" {
   description = "OCID of the acceptor tenancy."
-  type        = string
-}
-
-variable "tenancy_2_user_ocid" {
-  description = "OCID of the OCI user in the acceptor tenancy."
   type        = string
 }
 

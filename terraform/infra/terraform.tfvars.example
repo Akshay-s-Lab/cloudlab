@@ -1,12 +1,9 @@
 oci_region      = "ap-mumbai-1"
-oci_fingerprint = "aa:bb:cc:dd:ee:ff"
 
 tenancy_1_ocid             = "ocid1.tenancy.oc1..replace-me"
-tenancy_1_user_ocid        = "ocid1.user.oc1..replace-me"
 tenancy_1_compartment_ocid = "ocid1.compartment.oc1..replace-me"
 
 tenancy_2_ocid             = "ocid1.tenancy.oc1..replace-me"
-tenancy_2_user_ocid        = "ocid1.user.oc1..replace-me"
 tenancy_2_compartment_ocid = "ocid1.compartment.oc1..replace-me"
 
 requestor_group_name = "Administrators"

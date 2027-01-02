@@ -34,13 +34,9 @@ jobs:
       TF_IN_AUTOMATION: "true"
       TF_INPUT: "false"
       TF_VAR_oci_region: ${{ vars.TF_VAR_OCI_REGION }}
-      TF_VAR_oci_fingerprint: ${{ vars.TF_VAR_OCI_FINGERPRINT }}
-      TF_VAR_oci_private_key: ${{ secrets.TF_VAR_OCI_PRIVATE_KEY }}
       TF_VAR_tenancy_1_ocid: ${{ secrets.TF_VAR_TENANCY_1_OCID }}
-      TF_VAR_tenancy_1_user_ocid: ${{ secrets.TF_VAR_TENANCY_1_USER_OCID }}
       TF_VAR_tenancy_1_compartment_ocid: ${{ secrets.TF_VAR_TENANCY_1_COMPARTMENT_OCID }}
       TF_VAR_tenancy_2_ocid: ${{ secrets.TF_VAR_TENANCY_2_OCID }}
-      TF_VAR_tenancy_2_user_ocid: ${{ secrets.TF_VAR_TENANCY_2_USER_OCID }}
       TF_VAR_tenancy_2_compartment_ocid: ${{ secrets.TF_VAR_TENANCY_2_COMPARTMENT_OCID }}
       TF_VAR_requestor_group_name: ${{ vars.TF_VAR_REQUESTOR_GROUP_NAME }}
       TF_VAR_infisical_org_id: ${{ vars.TF_VAR_INFISICAL_ORG_ID }}
@@ -79,10 +75,23 @@ jobs:
         with:
           cache: false
 
-      - name: Configure OCI API key
-        run: |
-          install -m 600 /dev/null "$RUNNER_TEMP/oci_api_key.pem"
-          printf '%s' "$TF_VAR_oci_private_key" > "$RUNNER_TEMP/oci_api_key.pem"
+      - name: Sign in to Oracle tenancy 1
+        uses: gtrevorrow/oci-token-exchange-action@e8b0200e63131e48bc425ea4abf99135201b1e40 # v2
+        with:
+          oidc_client_identifier: ${{ secrets.OCI_CLIENT_TENANCY_1 }}
+          domain_base_url: ${{ vars.OCI_DOMAIN_URL_TENANCY_1 }}
+          oci_tenancy: ${{ secrets.TF_VAR_TENANCY_1_OCID }}
+          oci_region: ${{ vars.TF_VAR_OCI_REGION }}
+          oci_profile: tenancy-1
+
+      - name: Sign in to Oracle tenancy 2
+        uses: gtrevorrow/oci-token-exchange-action@e8b0200e63131e48bc425ea4abf99135201b1e40 # v2
+        with:
+          oidc_client_identifier: ${{ secrets.OCI_CLIENT_TENANCY_2 }}
+          domain_base_url: ${{ vars.OCI_DOMAIN_URL_TENANCY_2 }}
+          oci_tenancy: ${{ secrets.TF_VAR_TENANCY_2_OCID }}
+          oci_region: ${{ vars.TF_VAR_OCI_REGION }}
+          oci_profile: tenancy-2
 
       - name: Fetch OIDC token for Infisical
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -96,12 +105,7 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Initialize
-        run: >-
-          terraform init -input=false
-          -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid"
-          -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid"
-          -backend-config="fingerprint=$TF_VAR_oci_fingerprint"
-          -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
+        run: terraform init -input=false
 
       - name: Validate
         run: terraform validate
@@ -125,10 +129,6 @@ jobs:
       TF_IN_AUTOMATION: "true"
       TF_INPUT: "false"
       TF_VAR_oci_region: ${{ vars.TF_VAR_OCI_REGION }}
-      TF_VAR_oci_fingerprint: ${{ vars.TF_VAR_OCI_FINGERPRINT }}
-      TF_VAR_oci_private_key: ${{ secrets.TF_VAR_OCI_PRIVATE_KEY }}
-      TF_VAR_tenancy_1_ocid: ${{ secrets.TF_VAR_TENANCY_1_OCID }}
-      TF_VAR_tenancy_1_user_ocid: ${{ secrets.TF_VAR_TENANCY_1_USER_OCID }}
       TF_VAR_infisical_host: ${{ vars.TF_VAR_INFISICAL_HOST }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       INFISICAL_MACHINE_IDENTITY_ID: ${{ vars.INFISICAL_MACHINE_IDENTITY_ID }}
@@ -152,10 +152,14 @@ jobs:
         with:
           cache: false
 
-      - name: Configure OCI API key
-        run: |
-          install -m 600 /dev/null "$RUNNER_TEMP/oci_api_key.pem"
-          printf '%s' "$TF_VAR_oci_private_key" > "$RUNNER_TEMP/oci_api_key.pem"
+      - name: Sign in to Oracle tenancy 1
+        uses: gtrevorrow/oci-token-exchange-action@e8b0200e63131e48bc425ea4abf99135201b1e40 # v2
+        with:
+          oidc_client_identifier: ${{ secrets.OCI_CLIENT_TENANCY_1 }}
+          domain_base_url: ${{ vars.OCI_DOMAIN_URL_TENANCY_1 }}
+          oci_tenancy: ${{ secrets.TF_VAR_TENANCY_1_OCID }}
+          oci_region: ${{ vars.TF_VAR_OCI_REGION }}
+          oci_profile: tenancy-1
 
       - name: Fetch OIDC token for Infisical
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
@@ -169,12 +173,7 @@ jobs:
         run: terraform fmt -check -recursive
 
       - name: Initialize
-        run: >-
-          terraform init -input=false
-          -backend-config="tenancy_ocid=$TF_VAR_tenancy_1_ocid"
-          -backend-config="user_ocid=$TF_VAR_tenancy_1_user_ocid"
-          -backend-config="fingerprint=$TF_VAR_oci_fingerprint"
-          -backend-config="private_key_path=$RUNNER_TEMP/oci_api_key.pem"
+        run: terraform init -input=false
 
       - name: Validate
         run: terraform validate
