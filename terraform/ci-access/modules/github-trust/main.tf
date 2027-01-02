@@ -31,8 +31,11 @@ locals {
 }
 
 resource "oci_identity_domains_app" "this" {
-  idcs_endpoint   = local.domain_url
-  schemas         = ["urn:ietf:params:scim:schemas:oracle:idcs:App"]
+  idcs_endpoint = local.domain_url
+  schemas = [
+    "urn:ietf:params:scim:schemas:oracle:idcs:App",
+    "urn:ietf:params:scim:schemas:oracle:idcs:extension:OCITags",
+  ]
   display_name    = "github-actions"
   description     = "Exchanges GitHub Actions tokens for short-lived OCI sessions."
   active          = true
@@ -51,6 +54,9 @@ resource "oci_identity_domains_user" "this" {
   idcs_endpoint = local.domain_url
   schemas = [
     "urn:ietf:params:scim:schemas:core:2.0:User",
+    "urn:ietf:params:scim:schemas:oracle:idcs:extension:userState:User",
+    "urn:ietf:params:scim:schemas:oracle:idcs:extension:OCITags",
+    "urn:ietf:params:scim:schemas:oracle:idcs:extension:capabilities:User",
     "urn:ietf:params:scim:schemas:oracle:idcs:extension:user:User",
   ]
   user_name = each.key

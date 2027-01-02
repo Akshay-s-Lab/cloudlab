@@ -84,6 +84,13 @@
       ],
       "groupName": "talos + kubernetes",
       "separateMultipleMinor": true
+    },
+    {
+      "description": "Handles Oracle administrator sessions, so a person reviews each update",
+      "matchDepNames": [
+        "gtrevorrow/oci-token-exchange-action"
+      ],
+      "automerge": false
     }
   ],
   "customManagers": [
